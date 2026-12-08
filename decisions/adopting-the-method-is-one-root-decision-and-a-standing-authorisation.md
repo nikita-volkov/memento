@@ -17,6 +17,8 @@ The method says what must hold. A repository says how it holds there. A reposito
 
 The repository keeps no copy of a rule. What the method states is read from the method; the adoption decision lists what is local.
 
+A repository that already holds records brings them under the method as part of adopting. A decision or a skill that restates the method is retired; one that records a circumstance of the repository stays and is listed here, and a reference to a retired claim is repointed to this decision. The claims that stay are brought into the file format by a script, in the same commit: frontmatter with the tags taken from the old tags line, and the settled date taken from the commit that introduced the file — for a fact, from the latest date in its evidence. The script is raw material: it stays in the local `research/` of the repository and is not committed. A claim whose date cannot be derived unambiguously is listed for the maintainer. (Added on 2026-12-08, the day of the decision, when the first adoptions were prepared.)
+
 **The authorisation.** To adopt the method is to authorise its process, standing. A session working in the repository creates its worktree, commits and lands facts, autodecisions and tasks on its own, and carves nodes under the carving rule. Decisions and specs still wait for the agreement of the maintainer. Without the standing authorisation the method is unworkable: a harness asks before every commit by default, and a session that must ask parks what it learned somewhere outside the tree.
 
 ## Rejected alternatives

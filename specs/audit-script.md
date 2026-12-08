@@ -45,28 +45,32 @@ Each finding has a code, and the playbook says what the audit does with it:
 | `missing-title` | no level-one heading | fix |
 | `title-mismatch` | fewer than half the words of the filename appear in the title | a loose guess: confirm by reading, then fix |
 | `filename-case` | a filename that is not kebab-case | fix |
-| `missing-section` | a required section absent: `## Rationale` on a claim; `## Rejected alternatives` on a decision or autodecision; `## Evidence` on a fact; `## Open questions` on a spec | fix |
+| `missing-section` | a required section absent: `## Rationale` on a claim; `## Rejected alternatives` on a decision or autodecision; `## Evidence` on a fact; `## Open questions` on a spec, which is also missing when its body is empty | fix |
 | `nested-in-kind` | a claim, a spec or a task inside a subfolder of a kind folder | move it up |
-| `stray-document` | a tracked markdown file that is none of these: a claim, a spec, a task, under `.agents/` or `code/`, a constitution or readme (`AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`) | report: its content is the maintainer's |
-| `duplicate-claim-name` | two live claims or specs share a filename | a contradiction: report |
+| `stray-document` | a tracked markdown file that is none of these: a claim, a spec, a task, under a dot-directory (`.agents/` among them), under `code/`, a constitution, a readme, a licence or a changelog (`AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`, `LICENSE.md`) | report: its content is the maintainer's |
+| `duplicate-claim-name` | two live claims share a filename | a contradiction: report |
 | `duplicate-task` | two live tasks share a filename | read both; delete the stale copy only on proof of completion |
 | `depends-legacy` | a `Depends:` line holding a dash | fix: delete the line |
-| `depends-prose` | a token on a `Depends:` line that is not kebab-case | read, then fix |
+| `depends-prose` | a `Depends:` line that is not a clean list of slugs, reported once with the line | read, then fix |
 | `depends-unknown` | a kebab token that names no live task and that git never showed as a task | a typo with one evident target is fixed; anything else is reported |
 | `spec-settled-but-open` | `settled` is set and `## Open questions` lists items | report |
 | `spec-stale` | `settled` is absent, the open questions list items, and no commit touched the file for ninety days | raise "revise or retire" |
 | `task-stale` | no commit touched the task for ninety days | list for the maintainer |
 | `fact-stale` | `settled` is ninety days ago or earlier | list: candidates for the ten re-checks at most |
-| `broken-md-link` | a relative link to a `.md` file that does not exist | fix when the successor is unambiguous; report when the target simply vanished |
+| `broken-md-link` | a relative link to a `.md` file that does not exist, once per link and file | fix when the successor is unambiguous; report when the target simply vanished |
 | `dead-url`, `url-unreachable` | a URL in a claim or a spec answers 4xx, or anything else | re-check by hand before declaring death; a confirmed-dead URL in the evidence of a fact means re-run the evidence and correct the fact |
 | `citation-unknown` | a slug under `## Decisions projected` names no decision or autodecision | fix |
 | `decision-uncited` | a decision or autodecision listed by no produced skill | write the missing instruction, or the missing citation, in the same commit as the decision that caused it |
 
 `decision-uncited` is reported only once at least one produced skill exists in the repository.
 
+Amended on 2026-12-08, in the commit that writes the script, on two points the first record left open: a dot-directory other than `.agents/` is the project's own as much as `.agents/` is, and an empty open-questions section counts as a missing one, because an accepted spec reads "None." there.
+
+Amended on the same day, after running the script on three repositories that predate the format and on the repository of the method, on five points the first record got wrong: a licence is the project's own wherever it lies, a vendored package's included; a spec is named within its node, so only claims are checked for a shared filename; a `Depends:` line that is not a clean list of slugs is one finding carrying the line, not one finding per word; a link repeated in a file is reported once; and a file no commit has named yet is new, not stale.
+
 ## Age
 
-Ninety days, read from two places. The last touch of a task or a spec is the newest commit naming its path, gathered in one pass over the last ninety days of history. The age of a fact is its `settled` date. The script lists and nothing more: it deletes nothing and re-checks nothing.
+Ninety days, read from two places. The last touch of a task or a spec is the newest commit naming its path, gathered in one pass over the last ninety days of history. A tracked file that no commit has added yet is new, and so counts as touched: the gate runs before the commit that would name it. The age of a fact is its `settled` date. The script lists and nothing more: it deletes nothing and re-checks nothing.
 
 ## The projection check
 
