@@ -1,0 +1,85 @@
+---
+tags: [audit]
+settled: 2026-12-08
+---
+
+# The audit script
+
+The deterministic layer of the mechanics pass: a script, `check.sh`, beside the audit skill. It prints one finding for every drift that a rule made mechanical, and touches nothing. The playbook beside it decides what each finding deserves; the script only finds. It follows [the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest](../decisions/the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest.md), [the-audit-deletes-a-task-only-on-proof-of-completion-and-lists-what-is-old](../decisions/the-audit-deletes-a-task-only-on-proof-of-completion-and-lists-what-is-old.md) and the formats of claims, specs and tasks.
+
+## Where it runs
+
+From anywhere inside a git repository: it changes to the root of the repository and reads only what git tracks, so local material that was never committed is never reported. `--no-urls` skips the network. It exits 0 once it has run, with findings or without, and non-zero when it could not run.
+
+It is written for bash 3.2, the shell macOS ships, without `mapfile` and without associative arrays. It needs git, the standard text tools and, for URL liveness, curl. Filenames are assumed free of spaces, as kebab-case names are.
+
+## What it looks at
+
+| term | means |
+|---|---|
+| kind folder | a directory named `facts`, `decisions`, `autodecisions`, `specs` or `tasks`, at any depth |
+| claim | a tracked markdown file directly inside `facts/`, `decisions/` or `autodecisions/` |
+| spec | a tracked markdown file directly inside `specs/` |
+| task | a tracked markdown file directly inside `tasks/` |
+| produced skill | a `SKILL.md` under `.agents/skills/` carrying a `## Decisions projected` section |
+
+A kind folder that does not exist is an empty one.
+
+## How it reads frontmatter
+
+The frontmatter is the block between a `---` on the first line and the next `---`. The script reads two keys, `tags` and `settled`, line by line. It holds no YAML parser, which is why tags are a bracketed list on one line and the date is `YYYY-MM-DD`.
+
+## The checks
+
+Each finding has a code, and the playbook says what the audit does with it:
+
+| code | means | disposition |
+|---|---|---|
+| `missing-frontmatter` | a claim or a spec does not open with frontmatter | fix |
+| `frontmatter-extra-key` | a key other than `tags` or `settled` | read, then fix |
+| `missing-tags` | no `tags` key | fix |
+| `tags-format` | a tag that is not kebab-case; the detail lists them | fix |
+| `missing-settled` | no `settled` key on a claim, or on a spec whose open questions read "None." | read |
+| `settled-format` | a date not shaped `YYYY-MM-DD`, or later than today | fix |
+| `legacy-tags-line` | a `Tags:` line left in the body | fix |
+| `missing-title` | no level-one heading | fix |
+| `title-mismatch` | fewer than half the words of the filename appear in the title | a loose guess: confirm by reading, then fix |
+| `filename-case` | a filename that is not kebab-case | fix |
+| `missing-section` | a required section absent: `## Rationale` on a claim; `## Rejected alternatives` on a decision or autodecision; `## Evidence` on a fact; `## Open questions` on a spec | fix |
+| `nested-in-kind` | a claim, a spec or a task inside a subfolder of a kind folder | move it up |
+| `stray-document` | a tracked markdown file that is none of these: a claim, a spec, a task, under `.agents/` or `code/`, a constitution or readme (`AGENTS.md`, `CLAUDE.md`, `README.md`, `CHANGELOG.md`) | report: its content is the maintainer's |
+| `duplicate-claim-name` | two live claims or specs share a filename | a contradiction: report |
+| `duplicate-task` | two live tasks share a filename | read both; delete the stale copy only on proof of completion |
+| `depends-legacy` | a `Depends:` line holding a dash | fix: delete the line |
+| `depends-prose` | a token on a `Depends:` line that is not kebab-case | read, then fix |
+| `depends-unknown` | a kebab token that names no live task and that git never showed as a task | a typo with one evident target is fixed; anything else is reported |
+| `spec-settled-but-open` | `settled` is set and `## Open questions` lists items | report |
+| `spec-stale` | `settled` is absent, the open questions list items, and no commit touched the file for ninety days | raise "revise or retire" |
+| `task-stale` | no commit touched the task for ninety days | list for the maintainer |
+| `fact-stale` | `settled` is ninety days ago or earlier | list: candidates for the ten re-checks at most |
+| `broken-md-link` | a relative link to a `.md` file that does not exist | fix when the successor is unambiguous; report when the target simply vanished |
+| `dead-url`, `url-unreachable` | a URL in a claim or a spec answers 4xx, or anything else | re-check by hand before declaring death; a confirmed-dead URL in the evidence of a fact means re-run the evidence and correct the fact |
+| `citation-unknown` | a slug under `## Decisions projected` names no decision or autodecision | fix |
+| `decision-uncited` | a decision or autodecision listed by no produced skill | write the missing instruction, or the missing citation, in the same commit as the decision that caused it |
+
+`decision-uncited` is reported only once at least one produced skill exists in the repository.
+
+## Age
+
+Ninety days, read from two places. The last touch of a task or a spec is the newest commit naming its path, gathered in one pass over the last ninety days of history. The age of a fact is its `settled` date. The script lists and nothing more: it deletes nothing and re-checks nothing.
+
+## The projection check
+
+A produced skill declares itself by its closing section, and nothing else does. A skill written by hand for the own work of a repository has no such section and is not examined. The check runs in two directions. A listed slug must be the stem of a file in `decisions/` or `autodecisions/` at any depth. Once at least one produced skill exists, every file in those folders must be listed by at least one of them.
+
+## Output
+
+One finding per line: `CODE<TAB>file<TAB>detail`, the detail empty where there is nothing to say. No order is promised. No file is written.
+
+## What it does not do
+
+It judges nothing. It cannot see a contradiction, tell a provably finished task from a parked one, or say whether an instruction in a skill still means what its decision says; those belong to the reading passes. It changes nothing: every fix is the audit's, made and committed after triage.
+
+## Open questions
+
+None. The four this spec carried were closed in the design session of 2026-12-08, and their answers are the sections above: what counts as a stray (documents only), how a produced skill is recognised (by its own section), what replaces the idle-spec check (two reports), and which ages the script lists (tasks, facts and open specs).

@@ -1,0 +1,24 @@
+# Everything not listed here is ignored — the whitelist approach.
+# https://jasonstitt.com/gitignore-whitelisting-patterns
+
+# Ignore everything in the root folder:
+/*
+
+# Unignore the root's own files:
+!/.gitignore
+!/AGENTS.md
+!/LICENSE
+!/README.md
+
+# Unignore subtrees:
+!/.agents/
+!/decisions/
+!/autodecisions/
+!/facts/
+!/specs/
+!/tasks/
+!/modules/
+
+# Local material:
+.DS_Store
+research/
