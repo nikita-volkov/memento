@@ -40,7 +40,7 @@ Done when every line it printed has been triaged by the table below.
 | `spec-stale` | Raise "revise or retire". |
 | `task-stale`, `fact-stale` | The lists that pass 2 reads. |
 | `broken-md-link` | A reference to a retracted or renamed claim. Fix when the successor is unambiguous; report when the target simply vanished. |
-| `dead-url`, `url-unreachable` | Re-check by hand before declaring death; sites rate-limit and flake. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact with fresh evidence. |
+| `dead-url`, `url-unreachable` | Re-check by hand before declaring death; sites rate-limit and flake, a page that refuses curl is often alive to a browser, and an endpoint that takes no plain request is not a dead link. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact with fresh evidence. |
 | `citation-unknown`, `decision-uncited` | Fix: a citation or an instruction is missing. Write it in the same commit as the decision that caused it. |
 
 A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill: only a produced skill, one carrying `## Decisions projected`, is read for citations, and `decision-uncited` waits until the repository has one.
@@ -63,6 +63,8 @@ Every run, systematically — this pass is the reason the audit exists. Group th
 - fact against the world, and only where signalled: the `fact-stale` list, a dead URL, a fact touched by current work. At most ten deep re-checks in a run.
 
 A contradiction is raised to the maintainer as a neutral issue: both sides stated with their evidence and their settled dates. The audit may suspect; only the maintainer resolves.
+
+The pass reads every claim. Where the tree is too large for one context, its claims are listed by subtree, the lists are checked to cover every claim exactly once, and readers take them in parallel. A reader returns candidates only, both passages quoted with their settled dates; the audit reads both files itself before any candidate is raised or fixed.
 
 ## The bright line
 
@@ -88,6 +90,7 @@ Done when every finding has one of the three dispositions, and nothing the audit
 
 ## Decisions projected
 
+- `a-large-reading-pass-is-split-by-subtree-across-parallel-readers`
 - `the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest`
 - `the-audit-deletes-a-task-only-on-proof-of-completion-and-lists-what-is-old`
 - `every-produced-skill-ends-with-the-decisions-it-projects`
