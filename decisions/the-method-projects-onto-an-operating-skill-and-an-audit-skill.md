@@ -14,7 +14,7 @@ The projection is cut by invocation, into two skills, each a folder of its own u
 
 The audit has a leading word of its own and a self-contained job: a session asked to audit should not have to load the whole operating manual to reach it. The operating skill is not split further, by layer or by operation, because placing a claim, writing a spec, cutting a task and landing share one context, and a cut by layer would multiply what all of them share into several governed files.
 
-What the two share — the claim format, the tree, the bright line — is written once, in the reference files of the operating skill, and the audit skill points at them.
+What the two share — the claim format and the tree — is written once, in the reference files of the operating skill, and the audit skill points at them. The bright line belongs to the audit skill alone: it says what the audit may fix, and an operating session has its own boundary in the step that tells it what is its own to write. (Amended on 2026-12-08, the day of the decision, when the skills were reviewed: the bright line was first listed among what is shared.)
 
 ## Rejected alternatives
 

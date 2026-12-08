@@ -50,7 +50,7 @@ A `Depends:` slug that resolves only in git history — a deleted task — is a 
 - **Tasks.** A task whose completion is provable — a closing commit, an accepted spec, merged code, a claim that records it — is deleted in the commit of this audit. One that looks done without such proof is grey zone for the report, with a note of the proof that would settle it. On the `task-stale` list, the maintainer decides what is parked and what is forgotten; nothing is deleted for being old.
 - **Specs.** The state lives in the file and in git. Code that follows an open spec is a contradiction (pass 3). Acceptance claimed in prose but missing from the record — or the reverse — is drift for the report.
 - **Autodecisions.** One the maintainer has de facto accepted is a promotion candidate: propose it, and the maintainer promotes.
-- **Facts.** From the `fact-stale` list, re-check at most ten against the world, those touched by current work first. A re-check that confirms leaves the fact as it is; one that refutes corrects it with fresh evidence.
+- **Facts.** From the `fact-stale` list, re-check at most ten against the world, those touched by current work first. Quote what each re-check found under `## Evidence` and set `settled` to its day, whether or not the finding changed. One that refutes the fact corrects it.
 - **The constitution, the skills and the decisions.** Checked for saying different things. The citation check is mechanical; whether an instruction in a skill still means what its decision says is read. Drift here is the most expensive finding: report it. A skill is changed only in the same commit as the decision that authorises the change.
 - **Crowding.** A tag that dominates the listing of a kind folder is the signal to carve a node. It goes to the report: moving claims is not mechanics, and the maintainer says whether the shape of the tree is a design choice.
 
@@ -66,7 +66,7 @@ A contradiction is raised to the maintainer as a neutral issue: both sides state
 
 ## The bright line
 
-The audit fixes alone: pure mechanics, a fact correction that carries fresh evidence, and the deletion of a task whose completion is provable.
+The audit fixes alone: pure mechanics, a fact that takes fresh evidence, and the deletion of a task whose completion is provable.
 
 The maintainer's alone: the sense of a decision — a retraction and its successor are proposed, not written — the acceptance or closure of a spec, the promotion of an autodecision, and the resolution of a contradiction.
 

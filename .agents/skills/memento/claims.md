@@ -33,7 +33,7 @@ A decision outranks an autodecision and never rests on one. What only the mainta
 
 - **Filename.** The claim as a short kebab-case sentence. A claim that does not fit in one short line is probably two claims.
 - **`tags`.** A few kebab-case words naming what the claim binds beyond its placement: a sub-area inside the node, or a module it reaches beyond its own node. A tag that wants a bracketed qualification is a sign that the claim lives in the wrong node.
-- **`settled`.** The day the claim was settled in its present kind. For a fact, the day its quoted evidence was taken; for a decision, the day the maintainer agreed; for an autodecision, the day the session settled it. It is written once.
+- **`settled`.** The day the claim was settled in its present kind. For a fact, the day its quoted evidence was taken; for a decision, the day the maintainer agreed; for an autodecision, the day the session settled it. It is written once. A fact alone takes the day of the newest evidence it quotes, so its date moves when it is corrected or re-checked.
 - **Where.** The smallest node whose subject covers the claim's scope ([tree.md](tree.md)). A claim about several subjects is one fact per subject, linked by whoever needs the comparison.
 - **Evidence** is quoted in the file. A path into `research/` is dead on every clone; the raw material may be named in plain text and is never linked.
 
