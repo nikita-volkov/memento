@@ -1,0 +1,100 @@
+# Memento
+
+A method for running a software repository as a **tree of nodes held in git** — with its facts, decisions, designs and tasks committed beside the code — and two agent skills that operate and audit it.
+
+Memento is unrelated to the editor package of the same name.
+
+## How it works
+
+A repository is a tree of **nodes**. Each node is a folder that holds what is known about one subject. The root is the first node; a child node is carved under `modules/` when the claims of one subject crowd its listing.
+
+A node holds its material in kind folders:
+
+| folder | holds |
+|---|---|
+| `facts/` | what looking settled, with the evidence quoted in the file |
+| `decisions/` | what the maintainer chose, and why |
+| `autodecisions/` | what a session chose on its own, and why |
+| `specs/` | holistic designs that code and tests project |
+| `tasks/` | work granules linked by `Depends:` |
+| `research/` | local raw material, never committed |
+| `code/` | the node's package, when it is one |
+| `modules/` | the child nodes |
+
+The first three are the **accepted knowledge**. It binds the subtree — to deviate from a claim, change the claim and commit the change. Git history is the decision record: there are no ADRs and no `CONTEXT.md`.
+
+### Who settles what
+
+| kind | settled by | a session may |
+|---|---|---|
+| fact | looking — a command, a checked link | add or correct it, with fresh evidence |
+| decision | arguing; the maintainer's agreement alone accepts it | draft it, never accept it |
+| autodecision | a session's own argument | add, change or retract it on a new argument |
+| spec | the maintainer's acceptance of the design | write it open, never accept it |
+| task | nothing — it is work, not knowledge | cut it, and delete it in the commit that completes it |
+
+A decision outranks an autodecision, and a decision never rests on one. Contradictions between claims, or between a claim and the code, are raised to the maintainer as neutral issues with both sides and their evidence; no session resolves them silently. The `settled` date breaks ties between two versions of one claim and is not a verdict on a contradiction.
+
+A change of sense makes a different claim: the old file is retracted and the new one written in one commit whose message says what changed and why. Everything else is an edit in place.
+
+### The session process
+
+- A writing session works in its own worktree under `./.worktrees/<branch>` and lands on the main branch itself once the repository's gate passes.
+- A branch with one commit lands linearly by rebase; one with more lands as a `--no-ff` merge. Merges never squash.
+- Pushing and deploying are separate asks and are never implied by a landing.
+- A session leaves no record of itself. What it learned that belongs to the project goes into the tree; session memory holds only what no project tree can.
+
+### The audit
+
+The knowledge tree drifts: links rot, finished tasks survive, facts age, claims contradict each other. `memento-audit` sweeps that out in three passes:
+
+1. **Mechanics**, by script — `check.sh` prints one finding per line; a quiet script is a clean tree.
+2. **State**, by reading files and git.
+3. **Contradictions**, by reading every claim — the heart of the pass.
+
+The audit fixes only pure mechanics, facts that take fresh evidence, and tasks whose completion is provable. The sense of a decision, the acceptance of a spec, promotions and the resolution of a contradiction stay with the maintainer. No report file is left behind.
+
+## The skills
+
+Both skills are model-invoked and live under `.agents/skills/`. They are the **projection** of the decisions in this repository: a skill holds nothing its decisions do not, and every decision is cited by the skill that projects it. Each skill ends with its `## Decisions projected` section, and the audit checks both directions.
+
+| skill | use it to |
+|---|---|
+| [`memento`](.agents/skills/memento/SKILL.md) | operate the method — place and change claims, cut and close tasks, write and accept specs, carve nodes, work in a worktree and land, or bring a repository under the method |
+| [`memento-audit`](.agents/skills/memento-audit/SKILL.md) | audit a tree and clean out its drift |
+
+Each skill is installed by a symlink from your harness's skills directory to its folder here — nothing is copied:
+
+```bash
+ln -s "$PWD/.agents/skills/memento"       ~/.agents/skills/memento
+ln -s "$PWD/.agents/skills/memento-audit" ~/.agents/skills/memento-audit
+```
+
+An adopting repository therefore follows what has landed here: a change to the method takes effect in every adopting repository as soon as it lands on this repository's main branch, and never before.
+
+## Adopting the method
+
+1. Install the two skills as above.
+2. Ask a session to bring the repository under the method. It reads the constitution, records and skills already there.
+3. Write the root decision, `decisions/this-repository-follows-the-memento-method.md`. Its acceptance is yours: it states that the repository follows the method and records the local choices — the gate a branch must pass (your test suite, unless the repository says otherwise), what delivery stays outside the repository, where research ends and test fixtures begin, and how you want sessions to work with you here.
+4. Shrink `AGENTS.md` (or `CLAUDE.md`) to a pointer of a few lines: the repository follows the method, its skills are the projection of its decisions, and its local choices.
+5. Retire hand-copied rules that restate the method, and bring existing claims into the file format.
+6. Run the audit. Fix what is mechanical; report the rest.
+7. Land by the method.
+
+Adopting is also a standing authorisation for sessions to create their worktrees and commit and land facts, autodecisions and tasks on their own. Decisions and specs still wait for your word.
+
+## Working in this repository
+
+- Start with [`AGENTS.md`](AGENTS.md). The repository has no test suite; its gate is a quiet run of `.agents/skills/memento-audit/check.sh`:
+
+  ```bash
+  .agents/skills/memento-audit/check.sh
+  # --no-urls skips the network
+  ```
+
+- The rules are the claims in [`decisions/`](decisions) and [`autodecisions/`](autodecisions). The skills under [`.agents/skills/`](.agents/skills) are their projection. Working on the method itself has one more rule: a skill changes only in the same commit as the decision that authorises it, never patched on its own. [`projection.md`](.agents/skills/memento/projection.md) has the detail.
+- Other entries: [`claims.md`](.agents/skills/memento/claims.md), [`tree.md`](.agents/skills/memento/tree.md), [`specs.md`](.agents/skills/memento/specs.md), [`adopt.md`](.agents/skills/memento/adopt.md), and the audit script's design in [`specs/audit-script.md`](specs/audit-script.md).
+- Facts about how claims and specs are shaped and where they live are in [`facts/`](facts), [`specs/`](specs) and [`tasks/`](tasks).
+
+The method covers claims, specs, tasks, the session process and the audit. Code shape, workspace wiring, rendering of the task graph and incident handling stay out and live in each project's own decisions.
