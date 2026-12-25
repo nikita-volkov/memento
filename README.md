@@ -1,12 +1,26 @@
 # Memento
 
-A method for running a software repository as a **tree of nodes held in git** — with its facts, decisions, designs and tasks committed beside the code — and two agent skills that operate and audit it.
+**A memory and knowledge system for coding agents.** Memento keeps what a project knows — and what was decided about it — in a git-tracked tree of small, self-contained claims that agents load lazily: list the index, then open only what the question touches.
+
+It is an alternative to one monolithic `CONTEXT.md` (or an ever-growing `AGENTS.md` / `CLAUDE.md`) loaded whole into every session. Knowledge is not one document: it is structured, owned, dated and binding, and it lives beside the code it governs. Because the tree is plain Markdown in git, every agent, harness and human that clones the repository reads the same memory.
 
 Memento is unrelated to the editor package of the same name.
+
+## Why not one context file?
+
+| | One `CONTEXT.md` | Memento |
+|---|---|---|
+| **Loading** | One file, read whole; loaded into context as it grows. | An index per node; a claim is opened only when a question touches it. |
+| **Shape** | One document, organised by hand. | A tree of nodes, one self-contained claim per file. |
+| **Authority** | Prose beside the code, with no acceptance rule. | Accepted knowledge binds the subtree: to deviate, change the claim and commit the change. |
+| **History** | Overwritten in place. | Git history is the decision record; there are no ADRs and no `CONTEXT.md`. |
+| **Drift** | Manual rereading. | `memento-audit` checks mechanics, state and contradictions. |
 
 ## How it works
 
 A repository is a tree of **nodes**. Each node is a folder that holds what is known about one subject. The root is the first node; a child node is carved under `modules/` when the claims of one subject crowd its listing.
+
+**Reading is lazy.** A claim is one file named after its claim in a short kebab-case sentence, and the claims of a node sit in kind folders. An agent runs `ls facts decisions autodecisions` (and `specs`, `tasks`) from the root down to the node it is working in, and opens a file only when a question touches its title. A claim lives in the smallest node that covers its scope, binds its whole subtree and never its siblings.
 
 A node holds its material in kind folders:
 
