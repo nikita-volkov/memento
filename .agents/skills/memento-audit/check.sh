@@ -24,6 +24,8 @@ DATE='^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
 TODAY=$(date +%Y-%m-%d)
 # Ninety days ago, on either implementation of date.
 CUTOFF=$(date -v-90d +%Y-%m-%d 2>/dev/null || date -d '90 days ago' +%Y-%m-%d 2>/dev/null)
+# A fact ages from its settled date, and is old at a year.
+FACT_CUTOFF=$(date -v-365d +%Y-%m-%d 2>/dev/null || date -d '365 days ago' +%Y-%m-%d 2>/dev/null)
 
 # --- what the tree holds ---------------------------------------------------------
 
@@ -128,7 +130,7 @@ while IFS= read -r f; do
 
   # Age: a fact by its settled date, an open spec by its last touch.
   if [ -n "$CUTOFF" ]; then
-    if [ "$dir" = facts ] && [ -n "$settled" ] && ! [ "$settled" \> "$CUTOFF" ]; then
+    if [ "$dir" = facts ] && [ -n "$settled" ] && ! [ "$settled" \> "$FACT_CUTOFF" ]; then
       emit fact-stale "$f" "$settled"
     fi
     if [ "$dir" = specs ] && [ "$openq" = yes ] && [ -z "$settled" ] && ! grep -qxF "$f" "$TMP/touched"; then

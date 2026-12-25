@@ -56,7 +56,7 @@ Each finding has a code, and the playbook says what the audit does with it:
 | `spec-settled-but-open` | `settled` is set and `## Open questions` lists items | report |
 | `spec-stale` | `settled` is absent, the open questions list items, and no commit touched the file for ninety days | raise "revise or retire" |
 | `task-stale` | no commit touched the task for ninety days | list for the maintainer |
-| `fact-stale` | `settled` is ninety days ago or earlier | list: candidates for the ten re-checks at most |
+| `fact-stale` | `settled` is a year ago or earlier | list: candidates for the ten re-checks at most |
 | `broken-md-link` | a relative link to a `.md` file that does not exist, once per link and file | fix when the successor is unambiguous; report when the target simply vanished |
 | `dead-url`, `url-unreachable` | a URL in a claim or a spec answers 4xx, or anything else | re-check by hand before declaring death; a confirmed-dead URL in the evidence of a fact means re-run the evidence and correct the fact |
 | `citation-unknown` | a slug in `decisions-projected.md` names no decision or autodecision | fix |
@@ -70,9 +70,11 @@ Amended on the same day, after running the script on three repositories that pre
 
 Amended on 2026-12-25, on the maintainer's word: the list of the decisions a skill projects left its `SKILL.md` for a file of its own, `decisions-projected.md`, and the script knows a produced skill by that file.
 
+Amended on 2026-12-25, on the maintainer's word: a fact is listed as old at a year, where it was at ninety days.
+
 ## Age
 
-Ninety days, read from two places. The last touch of a task or a spec is the newest commit naming its path, gathered in one pass over the last ninety days of history. A tracked file that no commit has added yet is new, and so counts as touched: the gate runs before the commit that would name it. The age of a fact is its `settled` date. The script lists and nothing more: it deletes nothing and re-checks nothing.
+Three months for a task and an open spec, a year for a fact, each read from its own place. The last touch of a task or a spec is the newest commit naming its path, gathered in one pass over the last ninety days of history. A tracked file that no commit has added yet is new, and so counts as touched: the gate runs before the commit that would name it. The age of a fact is its `settled` date. The script lists and nothing more: it deletes nothing and re-checks nothing.
 
 ## The projection check
 

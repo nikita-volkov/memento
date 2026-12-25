@@ -46,13 +46,13 @@ A change of sense makes a different claim: the old file is retracted and the new
 
 ### The audit
 
-The knowledge tree drifts: links rot, finished tasks survive, facts age, claims contradict each other. `memento-audit` sweeps that out in three passes:
+The knowledge tree drifts: links rot, finished tasks survive, facts age, claims contradict each other. `memento-audit` sweeps that out, in two modes. A **check** is the first pass alone; an **audit** runs all three:
 
 1. **Mechanics**, by script — `check.sh` prints one finding per line; a quiet script is a clean tree.
 2. **State**, by reading files and git.
-3. **Contradictions**, by reading every claim — the heart of the pass.
+3. **Contradictions**, by reading the claims changed since the previous audit and their neighbours — the heart of an audit. The whole tree is read at adoption, after a large restructure and on request.
 
-The audit fixes only pure mechanics, facts that take fresh evidence, and tasks whose completion is provable. The sense of a decision, the acceptance of a spec, promotions and the resolution of a contradiction stay with the maintainer. No report file is left behind.
+The audit fixes only pure mechanics, facts that take fresh evidence within reach, and tasks whose completion is provable. The sense of a decision, the acceptance of a spec, promotions, a re-check that would reach a live system and the resolution of a contradiction stay with the maintainer. No report file is left behind.
 
 ## The skills
 
