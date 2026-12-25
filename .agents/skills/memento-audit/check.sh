@@ -229,17 +229,14 @@ if [ "$DO_URLS" -eq 1 ]; then
 fi
 
 # --- the projection ----------------------------------------------------------------------------
-# A produced skill is a SKILL.md carrying the heading "## Decisions projected". A listed slug
-# must be a decision or an autodecision; once one produced skill exists, every decision must be listed.
+# A produced skill is a skill folder holding a file named decisions-projected.md, beside its SKILL.md.
+# A listed slug must be a decision or an autodecision; once one produced skill exists, every decision must be listed.
 
-grep -E '^\.agents/skills/([^/]+/)*SKILL\.md$' "$TMP/md" > "$TMP/skills"
-: > "$TMP/citelines"; : > "$TMP/produced"
+grep -E '^\.agents/skills/([^/]+/)*decisions-projected\.md$' "$TMP/md" > "$TMP/produced"
+: > "$TMP/citelines"
 while IFS= read -r s; do
-  grep -qE '^## +Decisions projected[[:space:]]*$' "$s" || continue
-  echo "$s" >> "$TMP/produced"
-  awk '/^## +Decisions projected[[:space:]]*$/{s=1;next} /^## /{s=0} s' "$s" \
-    | grep -oE '[a-z0-9]+(-[a-z0-9]+)*' | while IFS= read -r slug; do emit "$s" "$slug" ''; done
-done < "$TMP/skills" > "$TMP/citelines"
+  grep -oE '[a-z0-9]+(-[a-z0-9]+)*' "$s" | while IFS= read -r slug; do emit "$s" "$slug" ''; done
+done < "$TMP/produced" > "$TMP/citelines"
 
 cut -f2 "$TMP/citelines" | sort -u > "$TMP/cited"
 sed 's|.*/||; s|\.md$||' "$TMP/deci" "$TMP/auto" | grep -v '^$' | sort -u > "$TMP/dstems"

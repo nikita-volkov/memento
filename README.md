@@ -56,7 +56,7 @@ The audit fixes only pure mechanics, facts that take fresh evidence, and tasks w
 
 ## The skills
 
-Both skills are model-invoked and live under `.agents/skills/`. They are the **projection** of the decisions in this repository: a skill holds nothing its decisions do not, and every decision is cited by the skill that projects it. Each skill ends with its `## Decisions projected` section, and the audit checks both directions.
+Both skills are model-invoked and live under `.agents/skills/`. They are the **projection** of the decisions in this repository: a skill holds nothing its decisions do not, and every decision is cited by the skill that projects it. Each skill keeps the list of the decisions it projects in `decisions-projected.md`, beside its `SKILL.md`, and the audit checks both directions. The list is read by the script of the audit alone, so no session loads it.
 
 | skill | use it to |
 |---|---|

@@ -43,7 +43,7 @@ Done when every line it printed has been triaged by the table below.
 | `dead-url`, `url-unreachable` | Re-check by hand before declaring death; sites rate-limit and flake, a page that refuses curl is often alive to a browser, and an endpoint that takes no plain request is not a dead link. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact with fresh evidence. |
 | `citation-unknown`, `decision-uncited` | Fix: a citation or an instruction is missing. Write it in the same commit as the decision that caused it. |
 
-A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill: only a produced skill, one carrying `## Decisions projected`, is read for citations, and `decision-uncited` waits until the repository has one.
+A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill: only a produced skill, one carrying the file `decisions-projected.md`, is read for citations, and `decision-uncited` waits until the repository has one.
 
 ## Pass 2 — state
 
@@ -87,10 +87,3 @@ An audit that fixes is a writing session: it takes a worktree and lands as any s
 An empty report — no findings, no commits — is a legitimate outcome. Invent no drift to fill the page, and leave no report file behind.
 
 Done when every finding has one of the three dispositions, and nothing the audit wrote is outside the tree.
-
-## Decisions projected
-
-- `a-large-reading-pass-is-split-by-subtree-across-parallel-readers`
-- `the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest`
-- `the-audit-deletes-a-task-only-on-proof-of-completion-and-lists-what-is-old`
-- `every-produced-skill-ends-with-the-decisions-it-projects`

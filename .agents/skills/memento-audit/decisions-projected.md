@@ -1,0 +1,4 @@
+- `a-large-reading-pass-is-split-by-subtree-across-parallel-readers`
+- `a-produced-skill-lists-the-decisions-it-projects-in-a-file-beside-its-skill`
+- `the-audit-deletes-a-task-only-on-proof-of-completion-and-lists-what-is-old`
+- `the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest`
