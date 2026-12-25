@@ -24,6 +24,8 @@ DATE='^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
 TODAY=$(date +%Y-%m-%d)
 # Ninety days ago, on either implementation of date.
 CUTOFF=$(date -v-90d +%Y-%m-%d 2>/dev/null || date -d '90 days ago' +%Y-%m-%d 2>/dev/null)
+# A fact ages from its settled date, and is old at a year.
+FACT_CUTOFF=$(date -v-365d +%Y-%m-%d 2>/dev/null || date -d '365 days ago' +%Y-%m-%d 2>/dev/null)
 
 # --- what the tree holds ---------------------------------------------------------
 
@@ -128,7 +130,7 @@ while IFS= read -r f; do
 
   # Age: a fact by its settled date, an open spec by its last touch.
   if [ -n "$CUTOFF" ]; then
-    if [ "$dir" = facts ] && [ -n "$settled" ] && ! [ "$settled" \> "$CUTOFF" ]; then
+    if [ "$dir" = facts ] && [ -n "$settled" ] && ! [ "$settled" \> "$FACT_CUTOFF" ]; then
       emit fact-stale "$f" "$settled"
     fi
     if [ "$dir" = specs ] && [ "$openq" = yes ] && [ -z "$settled" ] && ! grep -qxF "$f" "$TMP/touched"; then
@@ -213,10 +215,14 @@ done < "$TMP/md"
 
 if [ "$DO_URLS" -eq 1 ]; then
   URLPAT='https?://[^ )<>"`{}]+'
+  # Asked as a browser asks: some sites refuse a client that is not one. Code is quoted and not asserted,
+  # so a fenced block and a span between backticks are dropped before a URL is looked for.
+  UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'
   while IFS= read -r f; do
-    grep -hoE "$URLPAT" "$f" 2>/dev/null | sed -E 's/[).,;:]+$//' | sort -u \
+    awk '/^[[:space:]]*(```|~~~)/{c = !c; next} !c' "$f" | sed 's/`[^`]*`//g' \
+      | grep -oE "$URLPAT" | sed -E 's/[).,;:]+$//' | sort -u \
       | while IFS= read -r u; do
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 -L "$u" 2>/dev/null)
+code=$(curl -sS -A "$UA" -o /dev/null -w '%{http_code}' --max-time 15 -L "$u" 2>/dev/null)
           [ -n "$code" ] || code=000
           case "$code" in
             2??|3??) ;;
@@ -229,17 +235,14 @@ if [ "$DO_URLS" -eq 1 ]; then
 fi
 
 # --- the projection ----------------------------------------------------------------------------
-# A produced skill is a SKILL.md carrying the heading "## Decisions projected". A listed slug
-# must be a decision or an autodecision; once one produced skill exists, every decision must be listed.
+# A produced skill is a skill folder holding a file named decisions-projected.md, beside its SKILL.md.
+# A listed slug must be a decision or an autodecision; once one produced skill exists, every decision must be listed.
 
-grep -E '^\.agents/skills/([^/]+/)*SKILL\.md$' "$TMP/md" > "$TMP/skills"
-: > "$TMP/citelines"; : > "$TMP/produced"
+grep -E '^\.agents/skills/([^/]+/)*decisions-projected\.md$' "$TMP/md" > "$TMP/produced"
+: > "$TMP/citelines"
 while IFS= read -r s; do
-  grep -qE '^## +Decisions projected[[:space:]]*$' "$s" || continue
-  echo "$s" >> "$TMP/produced"
-  awk '/^## +Decisions projected[[:space:]]*$/{s=1;next} /^## /{s=0} s' "$s" \
-    | grep -oE '[a-z0-9]+(-[a-z0-9]+)*' | while IFS= read -r slug; do emit "$s" "$slug" ''; done
-done < "$TMP/skills" > "$TMP/citelines"
+  grep -oE '[a-z0-9]+(-[a-z0-9]+)*' "$s" | while IFS= read -r slug; do emit "$s" "$slug" ''; done
+done < "$TMP/produced" > "$TMP/citelines"
 
 cut -f2 "$TMP/citelines" | sort -u > "$TMP/cited"
 sed 's|.*/||; s|\.md$||' "$TMP/deci" "$TMP/auto" | grep -v '^$' | sort -u > "$TMP/dstems"

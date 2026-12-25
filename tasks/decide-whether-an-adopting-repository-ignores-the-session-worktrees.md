@@ -1,0 +1,5 @@
+Done when the decision on the worktree of a session says whether the repository ignores `./.worktrees/`, and the adoption steps say so with it.
+
+[The worktree decision](../decisions/every-writing-session-runs-in-its-own-worktree-and-lands-after-the-gate-passes-except-merge-tasks.md) puts a session's worktrees under `./.worktrees/` at the root and says nothing of ignoring the folder. [An unignored worktree is staged as an embedded repository](../facts/an-unignored-worktree-is-staged-as-an-embedded-repository-by-git-add-all.md) by a `git add -A` on the main checkout. This repository and the two adopting repositories ignore the folder already, each through a `.gitignore` that ignores the root and unignores its subtrees, so nothing is wrong today; a repository with an ordinary `.gitignore` would be the first to meet it.
+
+The decision needs: whether ignoring the folder is part of the rule, and so one line among the steps of [adopt.md](../.agents/skills/memento/adopt.md), or a circumstance each repository records on its own.

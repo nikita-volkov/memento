@@ -5,7 +5,14 @@ description: Audit a repository's knowledge tree for drift — broken references
 
 # The audit
 
-The tree drifts: links rot, a finished task survives its commit, knowledge contradicts itself and the code, a fact ages past its evidence. This skill sweeps the drift out. The audit is invoked by the maintainer and never scheduled. Mechanics run as a script; state and contradictions are read by judgement. Contradictions are the heart of the pass, and the maintainer alone resolves them.
+The tree drifts: links rot, a finished task survives its commit, knowledge contradicts itself and the code, a fact ages past its evidence. This skill sweeps the drift out, in two modes. It is invoked by the maintainer and never scheduled, and the maintainer alone resolves a contradiction.
+
+## Two modes
+
+The word of the request chooses the mode. Where it chooses nothing, run the check, say in one line what an audit would read, and leave the audit to the maintainer's word.
+
+- **A check** — pass 1 alone. What a tree suspected stale deserves first.
+- **An audit** — passes 1 to 3, the third over the claims changed since the previous audit and their neighbours, or over the whole tree ([pass 3](#pass-3--contradictions)).
 
 ## Scope
 
@@ -15,13 +22,13 @@ The formats the checks rest on are in the operating skill: [claims.md](../mement
 
 ## Pass 1 — mechanics
 
-Run `check.sh`, beside this file, from anywhere in the repository. `--no-urls` skips the network.
+Run `check.sh` from the folder this skill is installed in, the folder this file was loaded from. The audited repository does not hold the script: its `.agents/skills/` is not where the skill lives. `--no-urls` skips the network.
 
 ```bash
-bash .agents/skills/memento-audit/check.sh
+bash <the folder of this skill>/check.sh
 ```
 
-It prints one finding per line: `CODE<TAB>file<TAB>detail`. A quiet script is a clean tree.
+It prints one finding per line: `CODE<TAB>file<TAB>detail`. A quiet script is a clean tree, once it has run: a script that was not found prints nothing too, so never silence its error output.
 
 Done when every line it printed has been triaged by the table below.
 
@@ -40,23 +47,29 @@ Done when every line it printed has been triaged by the table below.
 | `spec-stale` | Raise "revise or retire". |
 | `task-stale`, `fact-stale` | The lists that pass 2 reads. |
 | `broken-md-link` | A reference to a retracted or renamed claim. Fix when the successor is unambiguous; report when the target simply vanished. |
-| `dead-url`, `url-unreachable` | Re-check by hand before declaring death; sites rate-limit and flake, a page that refuses curl is often alive to a browser, and an endpoint that takes no plain request is not a dead link. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact with fresh evidence. |
+| `dead-url`, `url-unreachable` | Re-check by hand before declaring death: sites rate-limit and flake, and an endpoint that takes no plain request is not a dead link. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact, within reach (pass 2). |
 | `citation-unknown`, `decision-uncited` | Fix: a citation or an instruction is missing. Write it in the same commit as the decision that caused it. |
 
-A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill: only a produced skill, one carrying `## Decisions projected`, is read for citations, and `decision-uncited` waits until the repository has one.
+A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill: only a produced skill, one carrying the file `decisions-projected.md`, is read for citations, and `decision-uncited` waits until the repository has one.
 
 ## Pass 2 — state
 
 - **Tasks.** A task whose completion is provable — a closing commit, an accepted spec, merged code, a claim that records it — is deleted in the commit of this audit. One that looks done without such proof is grey zone for the report, with a note of the proof that would settle it. On the `task-stale` list, the maintainer decides what is parked and what is forgotten; nothing is deleted for being old.
 - **Specs.** The state lives in the file and in git. Code that follows an open spec is a contradiction (pass 3). Acceptance claimed in prose but missing from the record — or the reverse — is drift for the report.
 - **Autodecisions.** One the maintainer has de facto accepted is a promotion candidate: propose it, and the maintainer promotes.
-- **Facts.** From the `fact-stale` list, re-check at most ten against the world, those touched by current work first. Quote what each re-check found under `## Evidence` and set `settled` to its day, whether or not the finding changed. One that refutes the fact corrects it.
+- **Facts.** From the `fact-stale` list, re-check at most ten against the world, those touched by current work first. Quote what each re-check found under `## Evidence` and set `settled` to its day, whether or not the finding changed. One that refutes the fact corrects it. A re-check out of reach (the bright line below) goes to the report with the request it needs, and waits for the maintainer's word.
 - **The constitution, the skills and the decisions.** Checked for saying different things. The citation check is mechanical; whether an instruction in a skill still means what its decision says is read. Drift here is the most expensive finding: report it. A skill is changed only in the same commit as the decision that authorises the change.
 - **Crowding.** A tag that dominates the listing of a kind folder is the signal to carve a node. It goes to the report: moving claims is not mechanics, and the maintainer says whether the shape of the tree is a design choice.
 
 ## Pass 3 — contradictions
 
-Every run, systematically — this pass is the reason the audit exists. Group the knowledge by subject: tags first, then the subject of the node. Within each group, read for:
+Every audit; this pass is the reason the audit exists. Fix its scope first and say it in the report:
+
+- **By default, what changed.** `git log --name-only <since>..HEAD` over the claims and the specs, where `<since>` is the landing of the previous audit, the commit whose message says an audit landed. A previous audit not found, or doubtful, widens the scope to the whole tree.
+- **Plus the neighbours.** Every claim sharing a tag with a changed claim, and the claims of its node.
+- **The whole tree** at an adoption, after a large restructure, and whenever the maintainer asks.
+
+Group the claims in scope by subject: tags first, then the subject of the node. Within each group, read for:
 
 - claim against claim of the same subject;
 - claim against code — an accepted spec against its projection, signalled by freshly merged code or a freshly accepted spec;
@@ -64,33 +77,26 @@ Every run, systematically — this pass is the reason the audit exists. Group th
 
 A contradiction is raised to the maintainer as a neutral issue: both sides stated with their evidence and their settled dates. The audit may suspect; only the maintainer resolves.
 
-The pass reads every claim. Where the tree is too large for one context, its claims are listed by subtree, the lists are checked to cover every claim exactly once, and readers take them in parallel. A reader returns candidates only, both passages quoted with their settled dates; the audit reads both files itself before any candidate is raised or fixed.
+Where the scope is too large for one context, its claims are listed by subtree, the lists are checked to cover every claim in scope exactly once, and readers take them in parallel. A reader returns candidates only, both passages quoted with their settled dates; the audit reads both files itself before any candidate is raised or fixed.
 
 ## The bright line
 
-The audit fixes alone: pure mechanics, a fact that takes fresh evidence, and the deletion of a task whose completion is provable.
+The audit fixes alone: pure mechanics; a fact that takes fresh evidence in reach — what the repository or the public world gives an anonymous request; and the deletion of a task whose completion is provable.
 
-The maintainer's alone: the sense of a decision — a retraction and its successor are proposed, not written — the acceptance or closure of a spec, the promotion of an autodecision, and the resolution of a contradiction.
+The maintainer's alone: the sense of a decision — a retraction and its successor are proposed, not written — the acceptance or closure of a spec, the promotion of an autodecision, the resolution of a contradiction, and a re-check that would reach a live system or a signed-in service.
 
 Grey zone — looks fixable, proof missing — goes to the report with the proof that would settle it.
 
 ## The report
 
-Grouped by disposition:
+It opens with the mode and, for an audit, the scope of pass 3: how many claims, and since which commit. Then, grouped by disposition:
 
 - **fixed**, each with its commit;
-- **for the maintainer** — contradictions, decisions, specs, promotions, strays;
+- **for the maintainer** — contradictions, decisions, specs, promotions, strays, a re-check out of reach;
 - **work** — real future work, for which alone a task is cut.
 
-An audit that fixes is a writing session: it takes a worktree and lands as any session does, with one commit per class of fix. A fact correction carries its evidence in the body.
+A run that fixes is a writing session: it takes a worktree and lands as any session does, with one commit per class of fix. A fact correction carries its evidence in the body.
 
 An empty report — no findings, no commits — is a legitimate outcome. Invent no drift to fill the page, and leave no report file behind.
 
 Done when every finding has one of the three dispositions, and nothing the audit wrote is outside the tree.
-
-## Decisions projected
-
-- `a-large-reading-pass-is-split-by-subtree-across-parallel-readers`
-- `the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest`
-- `the-audit-deletes-a-task-only-on-proof-of-completion-and-lists-what-is-old`
-- `every-produced-skill-ends-with-the-decisions-it-projects`
