@@ -22,6 +22,8 @@ The commit count of the branch alone chooses how it lands:
 
 Merges never squash. If the rebase replayed the commit onto a main branch that had moved, the gate runs again before the landing. The session resolves its own conflicts and completes the landing; the maintainer is brought in only when the conflict is in the sense of a decision or a spec, not in mechanics. The worktree and the branch are deleted right after the merge — git history is the record.
 
+(Amended on 2026-12-25: the step of the skill names its commands. The main branch is checked out in the main checkout, which a worktree cannot also check it out in, so the merge that advances it runs there. Sessions had derived this afresh at every landing, and worktrees outlived theirs.)
+
 ## Rejected alternatives
 
 - **Knowledge-only sessions commit straight to the main branch.** The rule is every writing session, with no split between code and knowledge: one rule is simpler, and the overhead of a worktree for a one-commit session is small.

@@ -59,13 +59,13 @@ When the work is done:
 
 1. Run the repository's **gate**. Its adoption decision, or its constitution, names it: the test suite, unless it says otherwise.
 2. Commit. A commit that changes the sense of a claim says in its message what changed and why.
-3. Land by the count of the commits on the branch:
-   - one commit — `git rebase <main>`, resolve what the replay meets, then fast-forward the main branch to it;
-   - more than one — `git merge --no-ff`.
+3. Land by the count of the commits on the branch. The main checkout holds the main branch, and a worktree cannot check it out, so every command but the rebase runs there: `MAIN=$(dirname "$(git rev-parse --git-common-dir)")`, which stands on `<main>` (`git -C "$MAIN" branch --show-current`).
+   - one commit — `git rebase <main>`, resolve what the replay meets, then `git -C "$MAIN" merge --ff-only <branch>`;
+   - more than one — `git -C "$MAIN" merge --no-ff <branch>`.
 
    Never squash. If the main branch had moved under a rebase, run the gate again before landing.
 4. Resolve your own conflicts. Bring in the maintainer only when a conflict is in the sense of a decision or a spec.
-5. Delete the worktree and the branch.
+5. Delete the worktree and the branch from the main checkout: `cd "$MAIN" && git worktree remove ./.worktrees/<branch> && git branch -d <branch>`.
 
 Pushing and deploying are separate asks. A landing implies neither.
 
@@ -78,6 +78,8 @@ Before the session ends, extract what it learned into the tree:
 1. **Facts** for what looking settled, with the evidence quoted in the file. Correct any fact the session showed wrong, with fresh evidence.
 2. **Autodecisions** for the choices you settled alone, each with its rejected alternatives.
 3. **Contradictions** raised to the maintainer, both sides with their evidence.
+
+Nothing new is a legitimate outcome: the step is not a quota, and no claim is written to fill it.
 
 Then leave no record of the session. **Session memory** holds only what no project tree can: how the maintainer wants to be worked with across repositories, and facts about the environment. A landing, a push or a deployment is recorded by git and by the delivery tooling; "awaits a word" is a task or nothing. A handoff is thrown away once used.
 

@@ -42,7 +42,7 @@ A change of sense makes a different claim: the old file is retracted and the new
 - A writing session works in its own worktree under `./.worktrees/<branch>` and lands on the main branch itself once the repository's gate passes.
 - A branch with one commit lands linearly by rebase; one with more lands as a `--no-ff` merge. Merges never squash.
 - Pushing and deploying are separate asks and are never implied by a landing.
-- A session leaves no record of itself. What it learned that belongs to the project goes into the tree; session memory holds only what no project tree can.
+- A session leaves no record of itself. What it learned that belongs to the project goes into the tree; session memory holds only what no project tree can. A session that learned nothing new writes nothing.
 
 ### The audit
 

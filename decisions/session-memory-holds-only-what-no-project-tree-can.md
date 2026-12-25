@@ -13,6 +13,8 @@ A session has a memory of its own — the one its harness keeps between sessions
 - what was chosen is a **decision** or an **autodecision**;
 - work that remains is a **task**, and a choice that waits on the maintainer is a `decide-…` task holding what the decision needs.
 
+A session that learned nothing new writes nothing. The step is not a quota, and no claim is written to fill it. (Added on 2026-12-25, on the maintainer's word: the step had no empty outcome, every claim asks for its rationale and its rejected alternatives, and a step that must produce invites claims written to fill it.)
+
 Session memory holds only what no project tree can: how the maintainer wants to be worked with across repositories, and facts about the environment, such as where a tool lives or which route reaches a host. How the maintainer wants to be worked with in one repository belongs to that repository's constitution.
 
 A landing, a push and a deployment are recorded by git and by the delivery tooling. They are never written to memory: "landed, not pushed, awaits a word" is either a task or nothing. A handoff is thrown away once the next session has used it; anything in one worth keeping is a candidate claim. A session leaves no record of itself — no transcript, no summary, no log of what it did.
@@ -25,3 +27,4 @@ The reason is that the tree is the one store every tool reads. A harness memory 
 - **Persisted handoffs and session records.** They accumulate stale session state with no acceptance gate, and a recording obligation that cannot always be met is a chore standing in front of every session.
 - **Status in memory.** It is neither knowledge nor work, and nothing prunes it.
 - **No rule at all.** The layer grows by default; the repository this was lifted from reached over two hundred entries without one.
+- **A claim at the end of every session.** The position of this decision until 2026-12-25: a step that must produce invites claims written to fill it, and the tree reads worse for each.
