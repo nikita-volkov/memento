@@ -47,7 +47,7 @@ Done when every line it printed has been triaged by the table below.
 | `spec-stale` | Raise "revise or retire". |
 | `task-stale`, `fact-stale` | The lists that pass 2 reads. |
 | `broken-md-link` | A reference to a retracted or renamed claim. Fix when the successor is unambiguous; report when the target simply vanished. |
-| `dead-url`, `url-unreachable` | Re-check by hand before declaring death; sites rate-limit and flake, a page that refuses curl is often alive to a browser, and an endpoint that takes no plain request is not a dead link. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact with fresh evidence. |
+| `dead-url`, `url-unreachable` | Re-check by hand before declaring death: sites rate-limit and flake, and an endpoint that takes no plain request is not a dead link. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact, within reach (pass 2). |
 | `citation-unknown`, `decision-uncited` | Fix: a citation or an instruction is missing. Write it in the same commit as the decision that caused it. |
 
 A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill: only a produced skill, one carrying the file `decisions-projected.md`, is read for citations, and `decision-uncited` waits until the repository has one.

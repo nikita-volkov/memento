@@ -215,10 +215,14 @@ done < "$TMP/md"
 
 if [ "$DO_URLS" -eq 1 ]; then
   URLPAT='https?://[^ )<>"`{}]+'
+  # Asked as a browser asks: some sites refuse a client that is not one. Code is quoted and not asserted,
+  # so a fenced block and a span between backticks are dropped before a URL is looked for.
+  UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'
   while IFS= read -r f; do
-    grep -hoE "$URLPAT" "$f" 2>/dev/null | sed -E 's/[).,;:]+$//' | sort -u \
+    awk '/^[[:space:]]*(```|~~~)/{c = !c; next} !c' "$f" | sed 's/`[^`]*`//g' \
+      | grep -oE "$URLPAT" | sed -E 's/[).,;:]+$//' | sort -u \
       | while IFS= read -r u; do
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 -L "$u" 2>/dev/null)
+code=$(curl -sS -A "$UA" -o /dev/null -w '%{http_code}' --max-time 15 -L "$u" 2>/dev/null)
           [ -n "$code" ] || code=000
           case "$code" in
             2??|3??) ;;

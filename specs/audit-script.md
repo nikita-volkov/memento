@@ -58,7 +58,7 @@ Each finding has a code, and the playbook says what the audit does with it:
 | `task-stale` | no commit touched the task for ninety days | list for the maintainer |
 | `fact-stale` | `settled` is a year ago or earlier | list: candidates for the ten re-checks at most |
 | `broken-md-link` | a relative link to a `.md` file that does not exist, once per link and file | fix when the successor is unambiguous; report when the target simply vanished |
-| `dead-url`, `url-unreachable` | a URL in a claim or a spec answers 4xx, or anything else | re-check by hand before declaring death; a confirmed-dead URL in the evidence of a fact means re-run the evidence and correct the fact |
+| `dead-url`, `url-unreachable` | a URL in a claim or a spec, outside code and asked as a browser asks, answers 4xx, or anything else | re-check by hand before declaring death; a confirmed-dead URL in the evidence of a fact means re-run the evidence and correct the fact |
 | `citation-unknown` | a slug in `decisions-projected.md` names no decision or autodecision | fix |
 | `decision-uncited` | a decision or autodecision listed by no produced skill | write the missing instruction, or the missing citation, in the same commit as the decision that caused it |
 
@@ -71,6 +71,8 @@ Amended on the same day, after running the script on three repositories that pre
 Amended on 2026-12-25, on the maintainer's word: the list of the decisions a skill projects left its `SKILL.md` for a file of its own, `decisions-projected.md`, and the script knows a produced skill by that file.
 
 Amended on 2026-12-25, on the maintainer's word: a fact is listed as old at a year, where it was at ninety days.
+
+Amended on 2026-12-25, on the maintainer's word: the URL check asks as a browser asks, and reads no URL inside code, a fenced block or a span between backticks. Quoted evidence is a record of what was seen, not a link the tree leans on; and of 13 addresses the check reported on 2026-12-08, 12 were alive.
 
 ## Age
 
