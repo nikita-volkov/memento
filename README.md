@@ -4,8 +4,6 @@
 
 It is an alternative to one monolithic `CONTEXT.md` (or an ever-growing `AGENTS.md` / `CLAUDE.md`) loaded whole into every session. Knowledge is not one document: it is structured, owned, dated and binding, and it lives beside the code it governs. Because the tree is plain Markdown in git, every agent, harness and human that clones the repository reads the same memory.
 
-Memento is unrelated to the editor package of the same name.
-
 ## Why not one context file?
 
 | | One `CONTEXT.md` | Memento |
