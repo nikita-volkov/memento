@@ -1,6 +1,6 @@
 # Specs
 
-A spec is the shape of a whole thing, held together. Facts and decisions constrain it, tasks realize it, and code and tests project it. Code that contradicts its spec is a bug in the code. A spec that contradicts a claim is a bug in the spec.
+A spec is the shape of a whole thing, held together. It is an artifact of a session the maintainer initiated and of the claims accumulated before it and while it is designed; any session may open the draft. Facts and decisions constrain it, tasks realize it, and code and tests project it. Code that contradicts its spec is a bug in the code. A spec that contradicts a claim is a bug in the spec.
 
 ## The three states
 

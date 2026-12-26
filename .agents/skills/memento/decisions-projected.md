@@ -9,6 +9,7 @@
 - `a-multi-subject-claim-decomposes-into-per-subject-facts`
 - `a-node-is-carved-when-the-claims-of-one-subject-crowd-the-listing`
 - `a-produced-skill-lists-the-decisions-it-projects-in-a-file-beside-its-skill`
+- `a-spec-is-an-artifact-of-a-maintainer-initiated-session-and-of-the-accumulated-claims`
 - `a-spec-is-named-for-its-subject-and-an-accepted-spec-keeps-its-open-questions`
 - `a-task-is-one-imperative-file-deleted-in-the-commit-that-completes-it`
 - `accepted-knowledge-splits-into-facts-decisions-and-autodecisions`
