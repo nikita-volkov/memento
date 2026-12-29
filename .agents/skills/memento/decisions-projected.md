@@ -13,7 +13,7 @@
 - `a-spec-is-named-for-its-subject-and-an-accepted-spec-keeps-its-open-questions`
 - `a-task-is-one-imperative-file-deleted-in-the-commit-that-completes-it`
 - `accepted-knowledge-splits-into-facts-decisions-and-autodecisions`
-- `adopting-the-method-is-one-root-decision-and-a-standing-authorisation`
+- `adopting-the-method-is-a-symlinked-install-a-constitution-pointer-and-a-standing-authorisation`
 - `an-atomic-choice-becomes-a-decision-only-when-it-binds-beyond-one-spec`
 - `contradictions-are-raised-as-neutral-issues-and-never-silently-resolved-by-a-session`
 - `each-skill-is-installed-by-a-symlink-so-adopting-repositories-follow-the-landed-method-live`
@@ -26,12 +26,12 @@
 - `session-memory-holds-only-what-no-project-tree-can`
 - `specs-are-holistic-designs-that-code-and-tests-project`
 - `tags-are-written-as-a-flow-list-in-the-frontmatter`
-- `the-adoption-decision-is-named-this-repository-follows-the-memento-method`
 - `the-audit-deletes-a-task-only-on-proof-of-completion-and-lists-what-is-old`
 - `the-decisions-projected-file-lists-one-slug-per-line-in-backticks`
 - `the-first-commit-of-a-repository-is-made-on-the-main-branch-before-any-gate-exists`
 - `the-method-covers-claims-specs-tasks-the-process-and-the-audit-and-leaves-code-shape-to-each-project`
 - `the-method-is-described-by-its-own-decisions-and-projected-onto-skills`
+- `the-method-is-versioned-semver-and-released-by-its-changelog`
 - `the-method-projects-onto-an-operating-skill-and-an-audit-skill`
 - `the-operating-skill-holds-steps-and-discloses-the-rules-in-reference-files`
 - `the-settled-date-breaks-ties-and-does-not-settle-contradictions`

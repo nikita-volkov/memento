@@ -98,12 +98,8 @@ An adopting repository therefore follows what has landed here: a change to the m
 ## Adopting the method
 
 1. Install the two skills as above.
-2. Ask a session to bring the repository under the method. It reads the constitution, records and skills already there.
-3. Write the root decision, `decisions/this-repository-follows-the-memento-method.md`. Its acceptance is yours: it states that the repository follows the method and records the local choices: the gate a branch must pass (your test suite, unless the repository says otherwise), what delivery stays outside the repository, where research ends and test fixtures begin, and how you want sessions to work with you here.
-4. Shrink `AGENTS.md` (or `CLAUDE.md`) to a pointer of a few lines: the repository follows the method, its skills are the projection of its decisions, and its local choices.
-5. Retire hand-copied rules that restate the method, and bring existing claims into the file format.
-6. Run the audit. Fix what is mechanical; report the rest.
-7. Land by the method.
+2. Point your constitution (`AGENTS.md`, or `CLAUDE.md`) at the method. It says that the repository follows the method and where its skills are, and it keeps what is local: the gate a branch must pass (your test suite, unless the repository says otherwise), what delivery stays outside the repository, where research ends and test fixtures begin, and how you want sessions to work with you here.
+3. Ask a session to bring the repository under the method. It retires the hand-copied rules that restate the method, brings the records you already hold into the file format, runs the audit and lands. [`adopt.md`](.agents/skills/memento/adopt.md) is its procedure.
 
 Adopting is also a standing authorisation for sessions to create their worktrees and commit and land facts, autodecisions and tasks on their own. Decisions and specs still wait for your word.
 
@@ -143,8 +139,9 @@ Its nearest software relatives are architecture decision records (Nygard, 2011) 
   # --no-urls skips the network
   ```
 
+- The method is versioned semver, and it is released from [`CHANGELOG.md`](CHANGELOG.md): a release is cut by renaming the `# Upcoming` heading on your word, and CI tags it and publishes the GitHub release. The skills carry the version in their frontmatter. [`release.md`](.agents/skills/memento/release.md) has the steps.
 - The rules are the claims in [`decisions/`](decisions) and [`autodecisions/`](autodecisions). The skills under [`.agents/skills/`](.agents/skills) are their projection. Working on the method itself has one more rule: a skill changes only in the same commit as the decision that authorises it, never patched on its own. [`projection.md`](.agents/skills/memento/projection.md) has the detail.
-- Other entries: [`claims.md`](.agents/skills/memento/claims.md), [`tree.md`](.agents/skills/memento/tree.md), [`specs.md`](.agents/skills/memento/specs.md), [`adopt.md`](.agents/skills/memento/adopt.md), and the audit script's design in [`specs/audit-script.md`](specs/audit-script.md).
+- Other entries: [`claims.md`](.agents/skills/memento/claims.md), [`tree.md`](.agents/skills/memento/tree.md), [`specs.md`](.agents/skills/memento/specs.md), [`adopt.md`](.agents/skills/memento/adopt.md), [`release.md`](.agents/skills/memento/release.md), and the audit script's design in [`specs/audit-script.md`](specs/audit-script.md).
 - Facts about how claims and specs are shaped and where they live are in [`facts/`](facts), [`specs/`](specs) and [`tasks/`](tasks).
 
 The method covers claims, specs, tasks, the session process and the audit. Code shape, workspace wiring, rendering of the task graph and incident handling stay out and live in each project's own decisions.
