@@ -27,7 +27,7 @@ jobs:
           heading="$(grep -m1 '^# ' CHANGELOG.md | sed 's/^# //')"
           case "$heading" in
             Upcoming)
-              expected="$(git describe --tags --match 'v*' --abbrev=0 2>/dev/null | sed 's/^v//')" ;;
+              expected="$(git describe --tags --match 'v*' --abbrev=0 2>/dev/null | sed 's/^v//' || true)" ;;
             v*)
               expected="${heading#v}" ;;
             *)
