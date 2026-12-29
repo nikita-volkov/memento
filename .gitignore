@@ -7,11 +7,13 @@
 # Unignore the root's own files:
 !/.gitignore
 !/AGENTS.md
+!/CHANGELOG.md
 !/LICENSE
 !/README.md
 
 # Unignore subtrees:
 !/.agents/
+!/.github/
 !/decisions/
 !/autodecisions/
 !/facts/
