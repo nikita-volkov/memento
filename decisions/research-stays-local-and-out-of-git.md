@@ -15,4 +15,4 @@ The rule covers raw material: the heavy, reproducible-from-the-world side of res
 
 - **Committing research and stripping it from history periodically.** Repeated history rewrites are worse than a one-line ignore rule; every clone on every machine breaks each time.
 - **Large-file storage for the data.** Another moving part for material whose survival does not matter: losing a research capture is acceptable, losing a fact is not.
-- **Research moved out of the module tree.** It breaks the rule that the folder of a node holds all of that node's knowledge and material.
+- **Research moved out of the node tree.** It breaks the rule that the folder of a node holds all of that node's knowledge and material.

@@ -1,5 +1,5 @@
 ---
-tags: [modules, collections]
+tags: [nodes, collections]
 settled: 2026-12-08
 ---
 
@@ -7,13 +7,13 @@ settled: 2026-12-08
 
 ## Rationale
 
-A **collection** is a node whose children are modules of one kind, built the same way: the feeds of a venue, the codecs of a format, the venues themselves. It is declared a collection by a decision of its own, and that declaration is also the offer of every member ([a-module-depends-freely-along-its-lineage-and-across-branches-only-sideways-up-or-on-an-offered-unit](a-module-depends-freely-along-its-lineage-and-across-branches-only-sideways-up-or-on-an-offered-unit.md)).
+A **collection** is a node whose children are nodes of one kind, built the same way: the feeds of a venue, the codecs of a format, the venues themselves. It is declared a collection by a decision of its own, and that declaration is also the offer of every member ([a-node-depends-freely-along-its-lineage-and-across-branches-only-sideways-up-or-on-an-offered-unit](a-node-depends-freely-along-its-lineage-and-across-branches-only-sideways-up-or-on-an-offered-unit.md)).
 
 The collection holds what the family shares: the claims that bind all of its members, and code when there is any. A claim about the family as a whole lives there; a claim about one member lives in the member.
 
-It is the family's front door for a reader. A session arriving at a collection reads its index to learn what the family has in common, runs `ls modules/` to see its members, and opens a member only when a question touches it. Another module that depends on the collection takes the shared claims as its contract.
+It is the family's front door for a reader. A session arriving at a collection reads its index to learn what the family has in common, runs `ls nodes/` to see its members, and opens a member only when a question touches it. Another node that depends on the collection takes the shared claims as its contract.
 
-The front door binds knowledge only. A member may also be depended on alone, because every member is a public module of its own, with its own knowledge base, free to be carved or lifted alone. Nothing in code is implied: whether the package of a collection fronts the packages of its members is each project's choice.
+The front door binds knowledge only. A member may also be depended on alone, because every member is a public node of its own, with its own knowledge base, free to be carved or lifted alone. Nothing in code is implied: whether the package of a collection fronts the packages of its members is each project's choice.
 
 ## Rejected alternatives
 

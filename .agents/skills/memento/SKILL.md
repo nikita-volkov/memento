@@ -5,11 +5,11 @@ description: Operate a repository by the memento method — a tree of nodes hold
 
 # Memento
 
-A repository is a **tree of nodes**. The folder of a node holds what is known about one subject: `facts/`, `decisions/`, `autodecisions/`, `specs/`, `tasks/` and, when there is any, `research/` and `code/`; its children sit in `modules/`. The first three folders are the **accepted knowledge**. It is binding: to deviate from a claim, the claim is changed and the change committed.
+A repository is a **tree of nodes**. The folder of a node holds what is known about one subject: `facts/`, `decisions/`, `autodecisions/`, `specs/`, `tasks/` and, when there is any, `research/` and `code/`; its children sit in `nodes/`. The first three folders are the **accepted knowledge**. It is binding: to deviate from a claim, the claim is changed and the change committed.
 
 One **maintainer** works with sessions. A session settles a **fact** by looking and an **autodecision** by its own argument. A **decision** is the maintainer's choice, and the maintainer alone accepts a **spec**.
 
-Most repositories are one node, the root. [tree.md](tree.md) has what a node holds, where a claim lives, how a node is carved, what a module may depend on, and the collection.
+Most repositories are one node, the root. [tree.md](tree.md) has what a node holds, where a claim lives, how a node is carved, what a node may depend on, and the collection.
 
 ## Arrive
 

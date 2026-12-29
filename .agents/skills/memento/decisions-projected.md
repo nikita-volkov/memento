@@ -4,9 +4,9 @@
 - `a-claim-lives-in-the-smallest-node-that-covers-its-scope`
 - `a-collection-is-a-node-whose-children-form-one-family-and-its-members-stay-public`
 - `a-kind-folder-appears-when-it-has-content`
-- `a-module-depends-freely-along-its-lineage-and-across-branches-only-sideways-up-or-on-an-offered-unit`
-- `a-module-is-a-node-holding-facts-decisions-autodecisions-specs-tasks-research-code-and-child-modules`
 - `a-multi-subject-claim-decomposes-into-per-subject-facts`
+- `a-node-depends-freely-along-its-lineage-and-across-branches-only-sideways-up-or-on-an-offered-unit`
+- `a-node-holds-facts-decisions-autodecisions-specs-tasks-research-code-and-child-nodes`
 - `a-node-is-carved-when-the-claims-of-one-subject-crowd-the-listing`
 - `a-produced-skill-lists-the-decisions-it-projects-in-a-file-beside-its-skill`
 - `a-spec-is-an-artifact-of-a-maintainer-initiated-session-and-of-the-accumulated-claims`

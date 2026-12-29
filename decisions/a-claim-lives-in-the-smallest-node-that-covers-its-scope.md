@@ -1,5 +1,5 @@
 ---
-tags: [claims, modules]
+tags: [claims, nodes]
 settled: 2026-12-08
 ---
 

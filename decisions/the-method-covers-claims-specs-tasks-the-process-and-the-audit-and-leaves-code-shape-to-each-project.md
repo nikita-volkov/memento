@@ -11,7 +11,7 @@ The method is one system of five parts. Claims — facts, decisions and autodeci
 
 Four things stay out, and each has another home:
 
-- **Code shape.** The doctrines of how a library is built in one language — a domain module as one interface of types and traits, a library reaching the world through traits, implementors hidden behind an aggregator — are language-specific. They are the coding standards of the maintainer and the decisions of each project. The tree keeps only its own rules: what a node holds, where a claim lives, what a module may depend on.
+- **Code shape.** The doctrines of how a library is built in one language — a domain module as one interface of types and traits, a library reaching the world through traits, implementors hidden behind an aggregator — are language-specific. They are the coding standards of the maintainer and the decisions of each project. The tree keeps only its own rules: what a node holds, where a claim lives, what a node may depend on.
 - **Workspace wiring.** That a repository is one build workspace, and that the packages of its nodes are its members, is tooling: a decision of each project.
 - **The rendering of the task graph.** A consumer of the graph, served by a tool of its own.
 - **Incident handling.** Observing before theorising, and reading a live system through its panel, is operations practice. A repository records it as its own decision.
