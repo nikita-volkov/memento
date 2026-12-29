@@ -14,7 +14,7 @@ A claim file opens with YAML frontmatter holding two keys, and the title follows
     settled: 2026-12-08
     ---
 
-**Tags** name what the claim binds, in a few kebab-case words. The node is already given by placement, so a tag adds only what placement cannot say: a sub-area inside the node, or a module the claim reaches beyond its own node. A tag that wants a bracketed qualification is a sign the claim lives in the wrong node.
+**Tags** name what the claim binds, in a few kebab-case words. The node is already given by placement, so a tag adds only what placement cannot say: a sub-area inside the node, or a node the claim reaches beyond its own. A tag that wants a bracketed qualification is a sign the claim lives in the wrong node.
 
 **The settled date** says when the claim was settled in its present kind. For a fact it is the day its quoted evidence was taken; for a decision or a spec, the day the maintainer agreed; for an autodecision, the day a session settled it. It is written once per claim. A clarification that keeps the claim is dated in the text and leaves the field alone. A change of sense is a new file with a new date. On promotion from autodecision to decision the field becomes the day of the maintainer's acceptance. So the field cannot go stale.
 

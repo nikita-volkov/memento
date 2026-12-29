@@ -17,7 +17,7 @@
 !/facts/
 !/specs/
 !/tasks/
-!/modules/
+!/nodes/
 
 # Local material:
 .DS_Store

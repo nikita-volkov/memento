@@ -7,7 +7,7 @@ settled: 2026-12-08
 
 ## Rationale
 
-The contradiction pass reads every claim in its scope ([the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest](../decisions/the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest.md)). In a repository of several hundred claims the whole-tree scope outgrows any one session, and a pass that samples finds what it happens to open. The pass is then split by subtree — a root, a module, a group of sibling feeds — into lists that one reader can hold, and the lists are read in parallel by sessions the audit starts for it.
+The contradiction pass reads every claim in its scope ([the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest](../decisions/the-audit-is-invoked-by-the-maintainer-fixes-mechanics-alone-and-reports-the-rest.md)). In a repository of several hundred claims the whole-tree scope outgrows any one session, and a pass that samples finds what it happens to open. The pass is then split by subtree — a root, a node, a group of sibling feeds — into lists that one reader can hold, and the lists are read in parallel by sessions the audit starts for it.
 
 A reader returns candidates only, each with both passages quoted and their settled dates. The audit reads both files itself before any candidate is raised or fixed: a reader's finding is a suspicion until then.
 

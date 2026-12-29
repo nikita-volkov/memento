@@ -1,5 +1,5 @@
 ---
-tags: [modules, format]
+tags: [nodes, format]
 settled: 2026-12-08
 ---
 
