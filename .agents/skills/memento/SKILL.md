@@ -1,6 +1,7 @@
 ---
 name: memento
 description: Operate a repository by the memento method — a tree of nodes holding facts, decisions, autodecisions, specs and tasks. Use when a repository follows it (its AGENTS.md says so, or its kind folders exist) and the session is about to write a claim, a spec or a task, to carve a node, or to land its work; and when asked to bring a repository under the method.
+version: 0.1.0-rc
 ---
 
 # Memento
@@ -58,7 +59,7 @@ The rules are in [claims.md](claims.md): a change of sense is a different claim,
 When the work is done:
 
 1. Run the repository's **gate**. Its constitution names it: the test suite, unless it says otherwise.
-2. Commit. A commit that changes the sense of a claim says in its message what changed and why.
+2. Commit. A commit that changes the sense of a claim says in its message what changed and why, and writes its entries under the top heading of `CHANGELOG.md`.
 3. Land by the count of the commits on the branch. The main checkout holds the main branch, and a worktree cannot check it out, so every command but the rebase runs there: `MAIN=$(dirname "$(git rev-parse --git-common-dir)")`, which stands on `<main>` (`git -C "$MAIN" branch --show-current`).
    - one commit — `git rebase <main>`, resolve what the replay meets, then `git -C "$MAIN" merge --ff-only <branch>`;
    - more than one — `git -C "$MAIN" merge --no-ff <branch>`.
@@ -91,4 +92,5 @@ Done when nothing the session learned is outside the tree.
 
 - **Bringing a repository under the method** — [adopt.md](adopt.md).
 - **Working in memento's own repository**, where the skills are a projection of the decisions — [projection.md](projection.md).
+- **Cutting a release** - [release.md](release.md).
 - **A tree suspected stale** — the `memento-audit` skill, invoked by the maintainer.

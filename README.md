@@ -139,8 +139,9 @@ Its nearest software relatives are architecture decision records (Nygard, 2011) 
   # --no-urls skips the network
   ```
 
+- The method is versioned semver, and it is released from [`CHANGELOG.md`](CHANGELOG.md): a release is cut by renaming the `# Upcoming` heading on your word, and CI tags it and publishes the GitHub release. The skills carry the version in their frontmatter. [`release.md`](.agents/skills/memento/release.md) has the steps.
 - The rules are the claims in [`decisions/`](decisions) and [`autodecisions/`](autodecisions). The skills under [`.agents/skills/`](.agents/skills) are their projection. Working on the method itself has one more rule: a skill changes only in the same commit as the decision that authorises it, never patched on its own. [`projection.md`](.agents/skills/memento/projection.md) has the detail.
-- Other entries: [`claims.md`](.agents/skills/memento/claims.md), [`tree.md`](.agents/skills/memento/tree.md), [`specs.md`](.agents/skills/memento/specs.md), [`adopt.md`](.agents/skills/memento/adopt.md), and the audit script's design in [`specs/audit-script.md`](specs/audit-script.md).
+- Other entries: [`claims.md`](.agents/skills/memento/claims.md), [`tree.md`](.agents/skills/memento/tree.md), [`specs.md`](.agents/skills/memento/specs.md), [`adopt.md`](.agents/skills/memento/adopt.md), [`release.md`](.agents/skills/memento/release.md), and the audit script's design in [`specs/audit-script.md`](specs/audit-script.md).
 - Facts about how claims and specs are shaped and where they live are in [`facts/`](facts), [`specs/`](specs) and [`tasks/`](tasks).
 
 The method covers claims, specs, tasks, the session process and the audit. Code shape, workspace wiring, rendering of the task graph and incident handling stay out and live in each project's own decisions.

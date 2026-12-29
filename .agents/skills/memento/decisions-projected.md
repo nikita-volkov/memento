@@ -31,6 +31,7 @@
 - `the-first-commit-of-a-repository-is-made-on-the-main-branch-before-any-gate-exists`
 - `the-method-covers-claims-specs-tasks-the-process-and-the-audit-and-leaves-code-shape-to-each-project`
 - `the-method-is-described-by-its-own-decisions-and-projected-onto-skills`
+- `the-method-is-versioned-semver-and-released-by-its-changelog`
 - `the-method-projects-onto-an-operating-skill-and-an-audit-skill`
 - `the-operating-skill-holds-steps-and-discloses-the-rules-in-reference-files`
 - `the-settled-date-breaks-ties-and-does-not-settle-contradictions`
