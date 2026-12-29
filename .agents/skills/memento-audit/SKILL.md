@@ -1,5 +1,6 @@
 ---
 name: memento-audit
+version: 0.1.0
 description: Audit a repository's knowledge tree for drift — broken references, finished tasks still alive, malformed claims, stale facts, a skill that stopped saying what its decisions say. Use when asked to audit, check or clean the knowledge base, when the tree is suspected stale, or after a large restructure of the knowledge.
 ---
 
