@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Audit
+        run: |
+          out="$(.agents/skills/memento-audit/check.sh --no-urls)"
+          if [ -n "$out" ]; then printf '%s\n' "$out"; exit 1; fi
+      - name: Version stamps
+        run: |
+          set -euo pipefail
+          stamps="$(grep -h '^version:' .agents/skills/*/SKILL.md | sed 's/^version:[[:space:]]*//' | sort -u)"
+          test "$(printf '%s\n' "$stamps" | wc -l)" -eq 1 || { echo "stamps differ: $stamps" >&2; exit 1; }
+          heading="$(grep -m1 '^# ' CHANGELOG.md | sed 's/^# //')"
+          case "$heading" in
+            Upcoming)
+              expected="$(git describe --tags --match 'v*' --abbrev=0 2>/dev/null | sed 's/^v//')" ;;
+            v*)
+              expected="${heading#v}" ;;
+            *)
+              echo "bad top heading in CHANGELOG.md: $heading" >&2; exit 1 ;;
+          esac
+          test "$stamps" = "$expected" || { echo "stamp ${stamps} is not ${expected}" >&2; exit 1; }
+
+  release:
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changelog
+        uses: nikita-volkov/changelog-driven-release.github-action@v2
+        with:
+          changelog-path: CHANGELOG.md
+      - name: Publish
+        if: steps.changelog.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.changelog.outputs.version }}
+          CANDIDATE: ${{ steps.changelog.outputs.candidate }}
+          NOTES: ${{ steps.changelog.outputs.notes }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          [ "$CANDIDATE" = true ] && tag="$tag-rc"
+          printf '%s\n' "$NOTES" > /tmp/notes.md
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release delete "$tag" --yes --cleanup-tag
+          fi
+          args=(--title "$tag" --notes-file /tmp/notes.md --target "$GITHUB_SHA")
+          [ "$CANDIDATE" = true ] && args+=(--prerelease)
+          gh release create "$tag" "${args[@]}"
