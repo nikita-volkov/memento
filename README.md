@@ -148,3 +148,5 @@ Its nearest software relatives are architecture decision records (Nygard, 2011) 
 - Facts about how claims and specs are shaped and where they live are in [`facts/`](facts), [`specs/`](specs) and [`tasks/`](tasks).
 
 The method covers claims, specs, tasks, the session process and the audit. Code shape, workspace wiring, rendering of the task graph and incident handling stay out and live in each project's own decisions.
+
+If you want the method on a repository of yours, follow [Adopting the method](#adopting-the-method) and tell me what breaks. If you want to work on the method, start with the list above.
