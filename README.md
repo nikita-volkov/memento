@@ -98,12 +98,8 @@ An adopting repository therefore follows what has landed here: a change to the m
 ## Adopting the method
 
 1. Install the two skills as above.
-2. Ask a session to bring the repository under the method. It reads the constitution, records and skills already there.
-3. Write the root decision, `decisions/this-repository-follows-the-memento-method.md`. Its acceptance is yours: it states that the repository follows the method and records the local choices: the gate a branch must pass (your test suite, unless the repository says otherwise), what delivery stays outside the repository, where research ends and test fixtures begin, and how you want sessions to work with you here.
-4. Shrink `AGENTS.md` (or `CLAUDE.md`) to a pointer of a few lines: the repository follows the method, its skills are the projection of its decisions, and its local choices.
-5. Retire hand-copied rules that restate the method, and bring existing claims into the file format.
-6. Run the audit. Fix what is mechanical; report the rest.
-7. Land by the method.
+2. Point your constitution (`AGENTS.md`, or `CLAUDE.md`) at the method. It says that the repository follows the method and where its skills are, and it keeps what is local: the gate a branch must pass (your test suite, unless the repository says otherwise), what delivery stays outside the repository, where research ends and test fixtures begin, and how you want sessions to work with you here.
+3. Ask a session to bring the repository under the method. It retires the hand-copied rules that restate the method, brings the records you already hold into the file format, runs the audit and lands. [`adopt.md`](.agents/skills/memento/adopt.md) is its procedure.
 
 Adopting is also a standing authorisation for sessions to create their worktrees and commit and land facts, autodecisions and tasks on their own. Decisions and specs still wait for your word.
 

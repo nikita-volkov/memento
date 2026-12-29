@@ -57,7 +57,7 @@ The rules are in [claims.md](claims.md): a change of sense is a different claim,
 
 When the work is done:
 
-1. Run the repository's **gate**. Its adoption decision, or its constitution, names it: the test suite, unless it says otherwise.
+1. Run the repository's **gate**. Its constitution names it: the test suite, unless it says otherwise.
 2. Commit. A commit that changes the sense of a claim says in its message what changed and why.
 3. Land by the count of the commits on the branch. The main checkout holds the main branch, and a worktree cannot check it out, so every command but the rebase runs there: `MAIN=$(dirname "$(git rev-parse --git-common-dir)")`, which stands on `<main>` (`git -C "$MAIN" branch --show-current`).
    - one commit — `git rebase <main>`, resolve what the replay meets, then `git -C "$MAIN" merge --ff-only <branch>`;
