@@ -1,7 +1,6 @@
 ---
 name: memento
 description: Operate a repository by the memento method — a tree of nodes holding facts, decisions, autodecisions, specs and tasks. Use when a repository follows it (its AGENTS.md says so, or its kind folders exist) and the session is about to write a claim, a spec or a task, to carve a node, or to land its work; and when asked to bring a repository under the method.
-version: 0.1.0-rc
 ---
 
 # Memento
