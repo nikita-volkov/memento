@@ -22,7 +22,7 @@ jobs:
       - name: Version stamps
         run: |
           set -euo pipefail
-          stamps="$(grep -h '^version:' .agents/skills/*/SKILL.md | sed 's/^version:[[:space:]]*//' | sort -u)"
+          stamps="$(grep -h '^version:' .agents/skills/*/SKILL.md 2>/dev/null | sed 's/^version:[[:space:]]*//' | sort -u || true)"
           test "$(printf '%s\n' "$stamps" | wc -l)" -eq 1 || { echo "stamps differ: $stamps" >&2; exit 1; }
           heading="$(grep -m1 '^# ' CHANGELOG.md | sed 's/^# //')"
           case "$heading" in
