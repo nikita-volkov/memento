@@ -43,7 +43,7 @@ jobs:
         with:
           fetch-depth: 0
       - id: changelog
-        uses: nikita-volkov/changelog-driven-release.github-action@v2
+        uses: nikita-volkov/changelog-driven-release.github-action@v1
         with:
           changelog-path: CHANGELOG.md
       - name: Publish
