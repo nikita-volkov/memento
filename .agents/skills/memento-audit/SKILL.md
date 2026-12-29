@@ -16,13 +16,13 @@ The word of the request chooses the mode. Where it chooses nothing, run the chec
 
 ## Scope
 
-The live tree: what git tracks. The constitution of the repository is in scope, and so are its skills — they are cross-checked against the decisions they project.
+The live tree: what git tracks. The constitution of the repository is in scope, and so are its own skills — they are cross-checked against the decisions they project. A skill the lock file of the installer names is an installed copy of the method, and is not one of them.
 
 The formats the checks rest on are in the operating skill: [claims.md](../memento/claims.md), [tree.md](../memento/tree.md), [specs.md](../memento/specs.md).
 
 ## Pass 1 — mechanics
 
-Run `check.sh` from the folder this skill is installed in, the folder this file was loaded from. The audited repository does not hold the script: its `.agents/skills/` is not where the skill lives. `--no-urls` skips the network.
+Run `check.sh` from the folder this skill is installed in, the folder this file was loaded from. `--no-urls` skips the network.
 
 ```bash
 bash <the folder of this skill>/check.sh
@@ -50,7 +50,7 @@ Done when every line it printed has been triaged by the table below.
 | `dead-url`, `url-unreachable` | Re-check by hand before declaring death: sites rate-limit and flake, and an endpoint that takes no plain request is not a dead link. A confirmed-dead URL in the evidence of a fact: re-run the evidence and correct the fact, within reach (pass 2). |
 | `citation-unknown`, `decision-uncited` | Fix: a citation or an instruction is missing. Write it in the same commit as the decision that caused it. |
 
-A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill: only a produced skill, one carrying the file `decisions-projected.md`, is read for citations, and `decision-uncited` waits until the repository has one.
+A `Depends:` slug that resolves only in git history — a deleted task — is a closed prerequisite and stays quiet; the script already knows this. So does a hand-written skill, and an installed copy of the method: only a produced skill of the repository, one carrying the file `decisions-projected.md` and not named in `skills-lock.json`, is read for citations, and `decision-uncited` waits until the repository has one.
 
 ## Pass 2 — state
 

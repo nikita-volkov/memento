@@ -237,8 +237,16 @@ fi
 # --- the projection ----------------------------------------------------------------------------
 # A produced skill is a skill folder holding a file named decisions-projected.md, beside its SKILL.md.
 # A listed slug must be a decision or an autodecision; once one produced skill exists, every decision must be listed.
+# A skill the lock file of the installer names is an installed copy of the method, no projection of this repository.
 
 grep -E '^\.agents/skills/([^/]+/)*decisions-projected\.md$' "$TMP/md" > "$TMP/produced"
+if grep -qxF 'skills-lock.json' "$TMP/tracked"; then
+  sed -n '/"skills": {/,/^  }/p' skills-lock.json | grep -oE '^    "[^"]+"' | tr -d ' "' > "$TMP/installed"
+  while IFS= read -r i; do
+    grep -vE "^\.agents/skills/$i/decisions-projected\.md$" "$TMP/produced" > "$TMP/kept" || true
+    mv "$TMP/kept" "$TMP/produced"
+  done < "$TMP/installed"
+fi
 : > "$TMP/citelines"
 while IFS= read -r s; do
   grep -oE '[a-z0-9]+(-[a-z0-9]+)*' "$s" | while IFS= read -r slug; do emit "$s" "$slug" ''; done

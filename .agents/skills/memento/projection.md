@@ -34,7 +34,7 @@ The method covers claims, specs, tasks, the process and the audit. Code shape, w
 
 ## Install
 
-Each skill lives in its own folder under `.agents/skills/` in this repository. It is installed by a symlink from the skills directory of the harness — `~/.agents/skills/memento`, `~/.agents/skills/memento-audit` — to that folder. Nothing is copied. A repository that adopts the method follows whatever has landed on the main branch here, and never the unlanded work of a session.
+Each skill lives in its own folder under `.agents/skills/` in this repository, which is their source: this repository installs nothing. A repository that adopts the method installs them by one command, at a pinned version, and holds them committed (the decision `the-skills-are-installed-into-a-repository-by-one-command-at-a-pinned-version`). A change to a skill reaches an adopting repository when a release is cut and the repository installs it, and never before.
 
 ## Invocation
 

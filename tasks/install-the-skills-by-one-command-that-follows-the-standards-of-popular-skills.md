@@ -1,7 +1,0 @@
-Done when a stranger installs both skills with one command on each of the main harnesses, the way the popular skills are installed, and the readme and the skills name that path and no other.
-
-The maintainer retracted symlinks on 2026-12-29. [The symlink decision](../decisions/each-skill-is-installed-by-a-symlink-so-adopting-repositories-follow-the-landed-method-live.md) is deleted and its successor written in one commit, as [a change of sense](../decisions/a-change-of-sense-retracts-the-old-claim-and-writes-the-new-one-in-one-commit.md) requires, with the two skills and their list files changed in the same commit. The readme follows in it: its second paragraph says the whole installation is two symlinks, and [The skills](../README.md#the-skills) gives two commands of `ln -s`.
-
-The research comes first and stays in `research/`. It reads how the popular skills are laid out in their repositories and how their readmes say to install them, starting from the Agent Skills specification they cite: which folders an installer reads, which commands the harnesses document, what a skill declares of itself, how an update reaches a reader, and what each does about a version. The successor decision says what memento takes from that and what it leaves, and waits for the maintainer's agreement.
-
-The decision needs: the command and the layout it reads; whether an adopting repository still follows what has landed here, or holds a version and updates it by its own step; and what becomes of a machine that reaches the skills through symlinks already.

@@ -13,10 +13,9 @@
 - `a-spec-is-named-for-its-subject-and-an-accepted-spec-keeps-its-open-questions`
 - `a-task-is-one-imperative-file-deleted-in-the-commit-that-completes-it`
 - `accepted-knowledge-splits-into-facts-decisions-and-autodecisions`
-- `adopting-the-method-is-a-symlinked-install-a-constitution-pointer-and-a-standing-authorisation`
+- `adopting-the-method-is-an-install-a-constitution-pointer-and-a-standing-authorisation`
 - `an-atomic-choice-becomes-a-decision-only-when-it-binds-beyond-one-spec`
 - `contradictions-are-raised-as-neutral-issues-and-never-silently-resolved-by-a-session`
-- `each-skill-is-installed-by-a-symlink-so-adopting-repositories-follow-the-landed-method-live`
 - `every-writing-session-runs-in-its-own-worktree-and-lands-after-the-gate-passes-except-merge-tasks`
 - `fact-evidence-is-quoted-in-the-file-not-pointed-at-research`
 - `frontmatter-carries-the-tags-of-a-claim-and-the-date-it-was-settled`
@@ -35,4 +34,5 @@
 - `the-method-projects-onto-an-operating-skill-and-an-audit-skill`
 - `the-operating-skill-holds-steps-and-discloses-the-rules-in-reference-files`
 - `the-settled-date-breaks-ties-and-does-not-settle-contradictions`
+- `the-skills-are-installed-into-a-repository-by-one-command-at-a-pinned-version`
 - `the-skills-are-model-invoked-on-a-following-repository-and-on-their-own-words`

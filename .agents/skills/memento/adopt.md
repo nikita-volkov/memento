@@ -1,10 +1,10 @@
 # Adopting the method in a repository
 
-Adoption is a symlinked install, a constitution pointer and one conversion session. To adopt is to authorise the process of the method, standing: from then on a session creates a worktree, commits and lands facts, autodecisions and tasks on its own. Decisions and specs still wait for the maintainer.
+Adoption is an install, a constitution pointer and one conversion session. To adopt is to authorise the process of the method, standing: from then on a session creates a worktree, commits and lands facts, autodecisions and tasks on its own. Decisions and specs still wait for the maintainer.
 
 ## Steps
 
-1. **Install the skills.** Two symlinks from the harness's skills directory to the folders in the repository of the method. Nothing is copied.
+1. **Install the skills.** In the repository, `npx skills add -y nikita-volkov/memento@v<version>`, with the newest version of the method. It copies both skills into `.agents/skills/` and writes `skills-lock.json`. Commit them with the constitution of step 3.
 
    Done when both skills load in a session of the adopting repository.
 

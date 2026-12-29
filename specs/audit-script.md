@@ -21,7 +21,8 @@ It is written for bash 3.2, the shell macOS ships, without `mapfile` and without
 | claim | a tracked markdown file directly inside `facts/`, `decisions/` or `autodecisions/` |
 | spec | a tracked markdown file directly inside `specs/` |
 | task | a tracked markdown file directly inside `tasks/` |
-| produced skill | a skill folder under `.agents/skills/` holding a file named `decisions-projected.md` |
+| produced skill | a skill folder under `.agents/skills/` holding a file named `decisions-projected.md`, and not named in the lock file |
+| lock file | `skills-lock.json` at the root, written by the installer of skills: the skills it installed into this repository, by name |
 
 A kind folder that does not exist is an empty one.
 
@@ -74,13 +75,15 @@ Amended on 2026-12-25, on the maintainer's word: a fact is listed as old at a ye
 
 Amended on 2026-12-25, on the maintainer's word: the URL check asks as a browser asks, and reads no URL inside code, a fenced block or a span between backticks. Quoted evidence is a record of what was seen, not a link the tree leans on; and of 13 addresses the check reported on 2026-12-08, 12 were alive.
 
+Amended on 2026-12-29, on the maintainer's word: the skills of the method are installed into the repository that adopts them, and a skill the lock file of the installer names is left out of the projection check.
+
 ## Age
 
 Three months for a task and an open spec, a year for a fact, each read from its own place. The last touch of a task or a spec is the newest commit naming its path, gathered in one pass over the last ninety days of history. A tracked file that no commit has added yet is new, and so counts as touched: the gate runs before the commit that would name it. The age of a fact is its `settled` date. The script lists and nothing more: it deletes nothing and re-checks nothing.
 
 ## The projection check
 
-A produced skill declares itself by the file `decisions-projected.md` beside its `SKILL.md`, and nothing else does. A skill written by hand for the own work of a repository has no such section and is not examined. The check runs in two directions. A listed slug must be the stem of a file in `decisions/` or `autodecisions/` at any depth. Once at least one produced skill exists, every file in those folders must be listed by at least one of them.
+A produced skill declares itself by the file `decisions-projected.md` beside its `SKILL.md`, and nothing else does. A skill written by hand for the own work of a repository has no such section and is not examined. A skill the lock file names is an installed copy of the method and no projection of this repository: its list is not read, and its presence alone does not turn the second direction on. The check runs in two directions. A listed slug must be the stem of a file in `decisions/` or `autodecisions/` at any depth. Once at least one produced skill exists, every file in those folders must be listed by at least one of them.
 
 ## Output
 
