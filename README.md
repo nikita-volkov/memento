@@ -2,7 +2,7 @@
 
 **Agent memory that lives in the repository and loads lazily.** Memento keeps what a project knows, and what was decided about it, as small, self-contained claims in git. A coding agent lists the index and opens only what the question touches.
 
-Memento is a method and two skills, and the whole installation is two symlinks. It is an alternative to a memory that lives outside the repository, and to one monolithic `CONTEXT.md` (or an ever-growing `AGENTS.md` / `CLAUDE.md`) loaded whole into every session. Knowledge is not one document: it is structured, owned, dated and binding, and it lives beside the code it governs. Because the tree is plain Markdown in git, every agent, harness and human that clones the repository reads the same memory.
+Memento is a method and two skills, and the whole installation is one command. It is an alternative to a memory that lives outside the repository, and to one monolithic `CONTEXT.md` (or an ever-growing `AGENTS.md` / `CLAUDE.md`) loaded whole into every session. Knowledge is not one document: it is structured, owned, dated and binding, and it lives beside the code it governs. Because the tree is plain Markdown in git, every agent, harness and human that clones the repository reads the same memory.
 
 **It is designed to align with spec-driven development (SDD).** A spec is produced from claims - what looking settled, what was chosen and why - and tasks are produced from the spec. Memento gives SDD the persistence of those claims: each is settled in the tree, with the evidence or the argument that settled it, and binds every spec and task produced from it afterwards.
 
@@ -86,18 +86,23 @@ Both skills are model-invoked and live under `.agents/skills/`. They are the **p
 | [`memento`](.agents/skills/memento/SKILL.md) | operate the method: place and change claims, cut and close tasks, write and accept specs, work in a worktree and land, or bring a repository under the method |
 | [`memento-audit`](.agents/skills/memento-audit/SKILL.md) | audit a tree and clean out its drift |
 
-Each skill is installed by a symlink from your harness's skills directory to its folder here. Nothing is copied:
+Installation is one command, run in the repository that adopts the method. It needs Node and clones nothing:
 
 ```bash
-ln -s "$PWD/.agents/skills/memento"       ~/.agents/skills/memento
-ln -s "$PWD/.agents/skills/memento-audit" ~/.agents/skills/memento-audit
+npx skills add -y nikita-volkov/memento@v0.1.0
 ```
 
-An adopting repository therefore follows what has landed here: a change to the method takes effect in every adopting repository as soon as it lands on this repository's main branch, and never before.
+Or one prompt, pasted into the agent:
+
+```
+Install memento's skills into this repository by running npx skills add -y nikita-volkov/memento@v0.1.0, then follow .agents/skills/memento/adopt.md to bring this repository under the method.
+```
+
+The [`skills` installer](https://github.com/vercel-labs/skills) copies both skills into `.agents/skills/` of the repository and writes `skills-lock.json`, which records the version and the commit. Commit them: every clone of the repository then holds the same skills, on every workstation and for every teammate. To move to a newer version, run the command with the new version and commit the diff. [`CHANGELOG.md`](CHANGELOG.md) says what each version asks of a repository.
 
 ## Adopting the method
 
-1. Install the two skills as above.
+1. Install the two skills as above, and commit them with the repository.
 2. Point your constitution (`AGENTS.md`, or `CLAUDE.md`) at the method. It says that the repository follows the method and where its skills are, and it keeps what is local: the gate a branch must pass (your test suite, unless the repository says otherwise), what delivery stays outside the repository, where research ends and test fixtures begin, and how you want sessions to work with you here.
 3. Ask a session to bring the repository under the method. It retires the hand-copied rules that restate the method, brings the records you already hold into the file format, runs the audit and lands. [`adopt.md`](.agents/skills/memento/adopt.md) is its procedure.
 
