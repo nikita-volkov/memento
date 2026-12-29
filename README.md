@@ -4,7 +4,7 @@
 
 It is an alternative to a memory that lives outside the repository, and to one monolithic `CONTEXT.md` (or an ever-growing `AGENTS.md` / `CLAUDE.md`) loaded whole into every session. Knowledge is not one document: it is structured, owned, dated and binding, and it lives beside the code it governs. Because the tree is plain Markdown in git, every agent, harness and human that clones the repository reads the same memory.
 
-**It is designed to align with spec-driven development (SDD).** A spec is produced from truths - what looking settled, what was chosen and why - and tasks are produced from the spec. Memento gives SDD the persistence of those truths: each is settled in the tree, with the evidence or the argument that settled it, and binds every spec and task produced from it afterwards.
+**It is designed to align with spec-driven development (SDD).** A spec is produced from claims - what looking settled, what was chosen and why - and tasks are produced from the spec. Memento gives SDD the persistence of those claims: each is settled in the tree, with the evidence or the argument that settled it, and binds every spec and task produced from it afterwards.
 
 ## How it works
 
@@ -64,11 +64,11 @@ A node may also hold `code/`, its package when it is one. [tree.md](.agents/skil
 
 ## Spec-driven development
 
-SDD starts at the spec: a spec is written, tasks are cut from it, and code follows only an accepted one. A spec is not a source, though. It is an artifact, produced from what the code and its users turned out to be, from what the maintainer chose when the design was put to them, and from what was rejected to get there. Left to SDD alone, those truths live in the conversation that produced the spec, and the session that ends takes them with it.
+SDD starts at the spec: a spec is written, tasks are cut from it, and code follows only an accepted one. A spec is not a source, though. It is an artifact, produced from what the code and its users turned out to be, from what the maintainer chose when the design was put to them, and from what was rejected to get there. Left to SDD alone, those decisions and facts live in the conversation that produced the spec, and the session that ends takes them with it.
 
 Memento keeps them, as the layer every later layer is produced from. The claims are the material and the spec the shape given to them: `facts/` with the evidence quoted, `decisions/` and `autodecisions/` with their rationale and rejected alternatives, accumulated before a spec and settled while it is designed. Tasks are cut from the spec, which stays in `specs/`: written open, its open questions grilled until the maintainer accepts the design.
 
-The layer beneath binds the layer above: a spec that contradicts a claim is a bug in the spec. A truth is settled in the tree and holds for every spec after it; a later spec cannot silently drop what an earlier one was built on, since to deviate from a claim the claim is changed and the change committed. The truths outlive the session that settled them. The tree is where the next spec starts.
+The layer beneath binds the layer above: a spec that contradicts a claim is a bug in the spec. A claim holds for every spec after it; a later spec cannot silently drop what an earlier one was built on, since to deviate from a claim the claim is changed and the change committed. Claims outlive the session that settled them. The tree is where the next spec starts.
 
 ## Compared with memory systems
 
